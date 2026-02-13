@@ -1,0 +1,966 @@
+/* ======================================
+   AURORA BOREALIS THEME
+   Northern Lights - Ice & Emerald - Arctic Glow
+   ====================================== */
+
+/* --- 1. CSS Custom Properties --- */
+:root {
+  --aurora-green: #00e87b;
+  --aurora-teal: #00c9a7;
+  --aurora-cyan: #00d4ff;
+  --aurora-blue: #4488ff;
+  --aurora-purple: #9966ff;
+  --aurora-pink: #dd44aa;
+  --aurora-ice: #c8f0ff;
+  --bg-arctic: #040c14;
+  --bg-deep: #061018;
+  --bg-frost: #0a1a28;
+  --bg-card: rgba(6, 20, 35, 0.7);
+  --text-primary: #d8f0fa;
+  --text-secondary: #7eaac8;
+  --border-aurora: rgba(0, 232, 123, 0.2);
+  --glow-green: 0 0 15px rgba(0, 232, 123, 0.5), 0 0 40px rgba(0, 232, 123, 0.15);
+  --glow-cyan: 0 0 15px rgba(0, 212, 255, 0.5), 0 0 40px rgba(0, 212, 255, 0.15);
+  --glow-purple: 0 0 15px rgba(153, 102, 255, 0.5), 0 0 35px rgba(153, 102, 255, 0.15);
+}
+
+/* --- 2. Body & Page Foundation --- */
+body {
+  background:
+    linear-gradient(180deg,
+      var(--bg-arctic) 0%,
+      var(--bg-deep) 25%,
+      var(--bg-frost) 50%,
+      #0c2235 75%,
+      #0e2840 100%
+    ) !important;
+  background-attachment: fixed !important;
+  color: var(--text-primary) !important;
+  min-height: 100vh;
+  position: relative;
+  overflow-x: hidden;
+  font-family: 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif !important;
+}
+
+/* Aurora curtain effect at the top */
+body::before {
+  content: '';
+  position: fixed;
+  top: -30%;
+  left: -20%;
+  width: 140%;
+  height: 70%;
+  background:
+    radial-gradient(ellipse 80% 50% at 20% 60%, rgba(0, 232, 123, 0.08) 0%, transparent 70%),
+    radial-gradient(ellipse 60% 40% at 50% 40%, rgba(0, 212, 255, 0.06) 0%, transparent 70%),
+    radial-gradient(ellipse 70% 45% at 80% 55%, rgba(153, 102, 255, 0.07) 0%, transparent 70%),
+    radial-gradient(ellipse 50% 35% at 35% 50%, rgba(0, 201, 167, 0.05) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: 0;
+  animation: aurora-drift 20s ease-in-out infinite alternate;
+  filter: blur(40px);
+}
+
+/* Subtle frost dust particles */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image:
+    radial-gradient(1px 1px at 10% 15%, rgba(200, 240, 255, 0.25), transparent),
+    radial-gradient(1px 1px at 25% 45%, rgba(200, 240, 255, 0.15), transparent),
+    radial-gradient(1px 1px at 45% 10%, rgba(200, 240, 255, 0.2), transparent),
+    radial-gradient(1px 1px at 60% 30%, rgba(0, 232, 123, 0.15), transparent),
+    radial-gradient(1px 1px at 75% 55%, rgba(200, 240, 255, 0.18), transparent),
+    radial-gradient(1px 1px at 85% 20%, rgba(0, 212, 255, 0.12), transparent),
+    radial-gradient(1px 1px at 30% 70%, rgba(200, 240, 255, 0.1), transparent),
+    radial-gradient(1px 1px at 90% 80%, rgba(153, 102, 255, 0.1), transparent),
+    radial-gradient(1.5px 1.5px at 15% 85%, rgba(200, 240, 255, 0.2), transparent),
+    radial-gradient(1px 1px at 55% 65%, rgba(0, 232, 123, 0.1), transparent),
+    radial-gradient(1px 1px at 70% 90%, rgba(200, 240, 255, 0.12), transparent),
+    radial-gradient(1.5px 1.5px at 40% 35%, rgba(0, 212, 255, 0.15), transparent);
+  pointer-events: none;
+  z-index: 9999;
+  animation: stars-twinkle 6s ease-in-out infinite alternate;
+}
+
+/* --- 3. Typography --- */
+h1, h2, h3, h4, h5, h6,
+.card-title {
+  color: var(--aurora-ice) !important;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  text-shadow:
+    0 0 12px rgba(0, 232, 123, 0.5),
+    0 0 30px rgba(0, 212, 255, 0.2);
+  position: relative;
+}
+
+/* Frost shimmer on main title */
+#semester_title {
+  font-size: 1.6rem;
+  background: linear-gradient(90deg, var(--aurora-ice), var(--aurora-green), var(--aurora-cyan), var(--aurora-purple), var(--aurora-ice));
+  background-size: 300% 100%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: aurora-text-flow 8s ease-in-out infinite;
+  filter: drop-shadow(0 0 12px rgba(0, 232, 123, 0.5));
+}
+
+.text-secondary {
+  color: var(--text-secondary) !important;
+}
+
+.text-light, .text-white {
+  color: var(--text-primary) !important;
+}
+
+a:not(.btn) {
+  color: var(--aurora-cyan) !important;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+a:not(.btn):hover {
+  color: var(--aurora-green) !important;
+  text-shadow: 0 0 12px rgba(0, 232, 123, 0.6);
+}
+
+/* --- 4. Navbar --- */
+.navbar {
+  background: linear-gradient(180deg, rgba(4, 12, 20, 0.96), rgba(6, 16, 24, 0.92)) !important;
+  border-bottom: 2px solid transparent !important;
+  border-image: linear-gradient(90deg, var(--aurora-green), var(--aurora-teal), var(--aurora-cyan), var(--aurora-purple)) 1 !important;
+  box-shadow:
+    0 4px 25px rgba(0, 232, 123, 0.08),
+    0 1px 0 rgba(0, 212, 255, 0.06) !important;
+  backdrop-filter: blur(20px) saturate(130%);
+  position: relative;
+  z-index: 100;
+}
+
+/* Flowing aurora underline */
+.navbar::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(90deg, var(--aurora-green), var(--aurora-cyan), var(--aurora-purple), var(--aurora-green));
+  background-size: 200% 100%;
+  animation: aurora-slide 6s linear infinite;
+  opacity: 0.6;
+}
+
+.navbar-brand,
+.navbar .navbar-brand {
+  color: var(--aurora-ice) !important;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  font-weight: 700;
+  text-shadow:
+    0 0 12px rgba(0, 232, 123, 0.6),
+    0 0 30px rgba(0, 212, 255, 0.3);
+  font-size: 1.1rem;
+}
+
+.bg-body-tertiary {
+  background: transparent !important;
+}
+
+/* --- 5. Cards --- */
+.card {
+  background: var(--bg-card) !important;
+  backdrop-filter: blur(16px) saturate(120%);
+  -webkit-backdrop-filter: blur(16px) saturate(120%);
+  border: 1px solid var(--border-aurora) !important;
+  border-radius: 16px !important;
+  box-shadow:
+    0 8px 32px rgba(0, 0, 0, 0.5),
+    0 0 1px rgba(0, 232, 123, 0.2),
+    inset 0 1px 0 rgba(200, 240, 255, 0.05) !important;
+  transition: all 0.5s ease;
+  color: var(--text-primary);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Northern lights shimmer on top edge */
+.card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--aurora-green), var(--aurora-cyan), var(--aurora-purple), transparent);
+  background-size: 200% 100%;
+  animation: aurora-slide 8s linear infinite;
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+/* Soft aurora reflection inside cards */
+.card::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background:
+    radial-gradient(ellipse 60% 40% at 20% 0%, rgba(0, 232, 123, 0.03) 0%, transparent 70%),
+    radial-gradient(ellipse 50% 30% at 80% 0%, rgba(0, 212, 255, 0.02) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: 0;
+  animation: card-aurora-shift 12s ease-in-out infinite alternate;
+}
+
+/* Ensure card content is above effects */
+.card > * {
+  position: relative;
+  z-index: 1;
+}
+
+.card:hover {
+  box-shadow:
+    0 12px 40px rgba(0, 0, 0, 0.5),
+    0 0 30px rgba(0, 232, 123, 0.08),
+    inset 0 1px 0 rgba(200, 240, 255, 0.08) !important;
+  border-color: rgba(0, 232, 123, 0.35) !important;
+  transform: translateY(-2px);
+}
+
+/* --- 6. Semester Buttons --- */
+.semestres .btn {
+  background: transparent !important;
+  border: 1px solid rgba(0, 232, 123, 0.3) !important;
+  color: var(--aurora-ice) !important;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-weight: 600;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.4s ease;
+  border-radius: 12px !important;
+}
+
+/* Soft aurora sweep on hover */
+.semestres .btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(0, 232, 123, 0.1), rgba(0, 212, 255, 0.08), transparent);
+  transition: none;
+}
+
+.semestres .btn:hover::before {
+  animation: shimmer 1.2s ease-in-out;
+}
+
+.semestres .btn:hover {
+  box-shadow: var(--glow-green) !important;
+  transform: translateY(-2px);
+  text-shadow: 0 0 10px rgba(0, 232, 123, 0.5);
+  border-color: rgba(0, 232, 123, 0.5) !important;
+}
+
+.semestres .btn-primary {
+  background: linear-gradient(135deg, rgba(0, 232, 123, 0.1), rgba(0, 212, 255, 0.08)) !important;
+  box-shadow: var(--glow-green), inset 0 0 25px rgba(0, 232, 123, 0.05) !important;
+  border-color: rgba(0, 232, 123, 0.4) !important;
+}
+
+.semestres .btn-secondary {
+  border-color: rgba(0, 232, 123, 0.2) !important;
+  color: var(--text-secondary) !important;
+}
+
+.semestres .btn .fs-4 {
+  color: inherit !important;
+}
+
+/* --- 7. Resource Items (list-group) --- */
+.list-group-item {
+  background: rgba(6, 20, 35, 0.5) !important;
+  border-color: rgba(0, 232, 123, 0.06) !important;
+  color: var(--text-primary) !important;
+  transition: all 0.3s ease;
+  border-left: none !important;
+  border-right: none !important;
+  border-radius: 0 !important;
+}
+
+.list-group-item:hover {
+  background: rgba(6, 20, 35, 0.8) !important;
+  box-shadow: inset 3px 0 0 var(--aurora-teal);
+}
+
+/* Resource headers - success -> aurora green gradient */
+.list-group-item.bg-success,
+button.list-group-item.bg-success {
+  background: linear-gradient(135deg, rgba(0, 201, 167, 0.75), rgba(0, 232, 123, 0.65)) !important;
+  border-color: rgba(0, 232, 123, 0.3) !important;
+  box-shadow:
+    0 0 20px rgba(0, 232, 123, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12) !important;
+  color: #fff !important;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+  border-radius: 8px !important;
+}
+
+/* Grade < 8 : cold magenta */
+button[style*="background-color: rgb(180, 0, 0)"],
+button[style*="background-color: #b40000"] {
+  background: linear-gradient(135deg, rgba(200, 50, 120, 0.8), rgba(160, 30, 90, 0.8)) !important;
+  border-color: rgba(221, 68, 170, 0.4) !important;
+  box-shadow: var(--glow-purple), inset 0 1px 0 rgba(255, 255, 255, 0.1) !important;
+  border-radius: 8px !important;
+}
+
+/* Grade 8-10 : amber-gold */
+button[style*="background-color: rgb(182, 117, 0)"],
+button[style*="background-color: #b67500"] {
+  background: linear-gradient(135deg, rgba(200, 150, 40, 0.8), rgba(180, 120, 20, 0.8)) !important;
+  border-color: rgba(220, 170, 50, 0.4) !important;
+  box-shadow: 0 0 12px rgba(220, 170, 50, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.1) !important;
+  border-radius: 8px !important;
+}
+
+/* --- 8. Badges --- */
+.badge.bg-success {
+  background: linear-gradient(135deg, var(--aurora-teal), #009977) !important;
+  box-shadow: var(--glow-green) !important;
+  color: #fff !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+  border: 1px solid rgba(0, 232, 123, 0.3);
+}
+
+.badge.bg-danger {
+  background: linear-gradient(135deg, var(--aurora-pink), #aa2288) !important;
+  box-shadow: var(--glow-purple) !important;
+  color: #fff !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+  border: 1px solid rgba(221, 68, 170, 0.3);
+}
+
+.badge.bg-secondary {
+  background: linear-gradient(135deg, var(--aurora-cyan), #0099cc) !important;
+  box-shadow: var(--glow-cyan) !important;
+  color: #fff !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+  border: 1px solid rgba(0, 212, 255, 0.3);
+}
+
+.badge.bg-primary {
+  background: linear-gradient(135deg, var(--aurora-blue), #3366cc) !important;
+  box-shadow: 0 0 10px rgba(68, 136, 255, 0.4) !important;
+  border: 1px solid rgba(68, 136, 255, 0.3);
+}
+
+/* --- 9. Buttons --- */
+.btn-primary {
+  background: linear-gradient(135deg, rgba(0, 232, 123, 0.1), rgba(0, 212, 255, 0.08)) !important;
+  border: 1px solid var(--aurora-teal) !important;
+  color: var(--aurora-ice) !important;
+  box-shadow: 0 0 10px rgba(0, 232, 123, 0.15) !important;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-weight: 600;
+  transition: all 0.35s ease;
+  border-radius: 10px !important;
+}
+
+.btn-primary:hover,
+.btn-primary:focus {
+  background: rgba(0, 232, 123, 0.15) !important;
+  box-shadow: var(--glow-green) !important;
+  transform: translateY(-1px);
+  color: #fff !important;
+}
+
+.btn-danger {
+  background: linear-gradient(135deg, rgba(200, 50, 120, 0.1), rgba(160, 30, 90, 0.08)) !important;
+  border: 1px solid rgba(221, 68, 170, 0.5) !important;
+  color: rgba(221, 100, 180, 1) !important;
+  box-shadow: 0 0 10px rgba(221, 68, 170, 0.1) !important;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-weight: 600;
+  transition: all 0.35s ease;
+  border-radius: 10px !important;
+}
+
+.btn-danger:hover,
+.btn-danger:focus {
+  background: rgba(221, 68, 170, 0.15) !important;
+  box-shadow: var(--glow-purple) !important;
+  transform: translateY(-1px);
+  color: #fff !important;
+}
+
+.btn-secondary {
+  background: rgba(0, 212, 255, 0.05) !important;
+  border: 1px solid rgba(0, 212, 255, 0.3) !important;
+  color: var(--aurora-ice) !important;
+  transition: all 0.35s ease;
+  border-radius: 10px !important;
+}
+
+.btn-secondary:hover,
+.btn-secondary:focus {
+  background: rgba(0, 212, 255, 0.12) !important;
+  box-shadow: var(--glow-cyan) !important;
+  color: #fff !important;
+}
+
+.btn-success {
+  background: linear-gradient(135deg, rgba(0, 232, 123, 0.12), rgba(0, 201, 167, 0.1)) !important;
+  border: 1px solid var(--aurora-green) !important;
+  color: var(--aurora-green) !important;
+  border-radius: 10px !important;
+}
+
+.btn-outline-primary {
+  border-color: var(--aurora-teal) !important;
+  color: var(--aurora-ice) !important;
+  border-radius: 10px !important;
+}
+
+.btn-outline-primary:hover,
+.btn-outline-primary.active,
+.btn-check:checked + .btn-outline-primary {
+  background: rgba(0, 232, 123, 0.15) !important;
+  color: #fff !important;
+  box-shadow: var(--glow-green) !important;
+}
+
+/* --- 10. Loading Spinner --- */
+.spinner-grow,
+#loading.spinner-grow {
+  width: 3rem !important;
+  height: 3rem !important;
+  background: none !important;
+  border: 3px solid transparent !important;
+  border-top-color: var(--aurora-green) !important;
+  border-right-color: var(--aurora-cyan) !important;
+  border-bottom-color: var(--aurora-purple) !important;
+  border-radius: 50% !important;
+  animation: spin 0.8s linear infinite !important;
+  box-shadow:
+    0 0 20px rgba(0, 232, 123, 0.4),
+    0 0 50px rgba(0, 212, 255, 0.2),
+    inset 0 0 15px rgba(0, 232, 123, 0.1) !important;
+}
+
+/* --- 11. Popup Modal --- */
+#popup-bg {
+  background: rgba(4, 12, 20, 0.9) !important;
+  backdrop-filter: blur(8px) !important;
+  -webkit-backdrop-filter: blur(8px) !important;
+}
+
+#popup-content {
+  background: linear-gradient(180deg, rgba(6, 20, 35, 0.97), rgba(10, 26, 40, 0.97)) !important;
+  border: 1px solid rgba(0, 232, 123, 0.3) !important;
+  border-radius: 16px !important;
+  box-shadow:
+    0 0 50px rgba(0, 232, 123, 0.1),
+    0 0 100px rgba(0, 212, 255, 0.05),
+    0 20px 60px rgba(0, 0, 0, 0.6) !important;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Aurora accent on popup top */
+#popup-content::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--aurora-green), var(--aurora-cyan), var(--aurora-purple), transparent);
+  pointer-events: none;
+}
+
+#popup-content h4 {
+  color: var(--aurora-ice) !important;
+}
+
+/* Chart bars */
+#notesrepar-data > div[style*="background-color: rgb(25, 135, 84)"] {
+  background: linear-gradient(180deg, var(--aurora-green), var(--aurora-teal)) !important;
+  box-shadow: 0 0 10px rgba(0, 232, 123, 0.4) !important;
+  border-radius: 4px 4px 0 0;
+}
+
+#notesrepar-data > div[style*="background-color: rgb(182, 117, 0)"] {
+  background: linear-gradient(180deg, #ddaa33, #aa8822) !important;
+  box-shadow: 0 0 8px rgba(220, 170, 50, 0.4) !important;
+  border-radius: 4px 4px 0 0;
+}
+
+#notesrepar-data > div[style*="background-color: rgb(180, 0, 0)"] {
+  background: linear-gradient(180deg, var(--aurora-pink), #992266) !important;
+  box-shadow: 0 0 8px rgba(221, 68, 170, 0.4) !important;
+  border-radius: 4px 4px 0 0;
+}
+
+#notesrepar-data > div[style*="background-color: #7171f4"],
+#notesrepar-data > div[style*="background-color: rgb(113, 113, 244)"] {
+  background: linear-gradient(180deg, var(--aurora-cyan), #0088aa) !important;
+  box-shadow: 0 0 8px rgba(0, 212, 255, 0.3) !important;
+  border-radius: 4px 4px 0 0;
+}
+
+/* Position range bars */
+#notesrepar-range-superior {
+  background: linear-gradient(90deg, rgba(0, 212, 255, 0.4), rgba(0, 232, 123, 0.3)) !important;
+  border-radius: 6px 0 0 6px;
+}
+
+#notesrepar-range-current {
+  background: linear-gradient(90deg, var(--aurora-green), var(--aurora-teal)) !important;
+  box-shadow: 0 0 12px rgba(0, 232, 123, 0.5) !important;
+}
+
+#notesrepar-range-inferior {
+  background: linear-gradient(90deg, rgba(0, 232, 123, 0.3), rgba(0, 212, 255, 0.4)) !important;
+  border-radius: 0 6px 6px 0;
+}
+
+/* --- 12. Accordion (UEs) --- */
+.accordion-item {
+  background: var(--bg-card) !important;
+  border: 1px solid var(--border-aurora) !important;
+  margin-bottom: 0.5rem;
+  border-radius: 12px !important;
+  overflow: hidden;
+}
+
+.accordion-button {
+  background: rgba(6, 20, 35, 0.8) !important;
+  color: var(--text-primary) !important;
+  letter-spacing: 0.05em;
+  border: none !important;
+  box-shadow: none !important;
+  transition: all 0.3s ease;
+}
+
+.accordion-button:not(.collapsed) {
+  background: linear-gradient(135deg, rgba(0, 232, 123, 0.06), rgba(0, 212, 255, 0.05)) !important;
+  color: var(--aurora-ice) !important;
+  box-shadow: inset 0 -1px 0 rgba(0, 232, 123, 0.2) !important;
+}
+
+.accordion-button::after {
+  filter: invert(1) hue-rotate(120deg) brightness(1.3) saturate(1.5);
+}
+
+.accordion-body {
+  background: rgba(4, 14, 24, 0.5) !important;
+  color: var(--text-primary);
+}
+
+.accordion-collapse {
+  border-top: 1px solid var(--border-aurora) !important;
+}
+
+/* --- 13. Form Controls --- */
+.form-control,
+.form-select {
+  background: rgba(6, 20, 35, 0.7) !important;
+  border: 1px solid rgba(0, 232, 123, 0.12) !important;
+  color: var(--text-primary) !important;
+  transition: all 0.3s ease;
+  border-radius: 10px !important;
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--aurora-teal) !important;
+  box-shadow: 0 0 12px rgba(0, 232, 123, 0.3), 0 0 25px rgba(0, 232, 123, 0.08) !important;
+  outline: none !important;
+  background: rgba(6, 20, 35, 0.9) !important;
+}
+
+.form-control::placeholder {
+  color: var(--text-secondary) !important;
+  opacity: 0.5;
+}
+
+.form-label,
+.form-text {
+  color: var(--text-secondary) !important;
+}
+
+.form-check-label {
+  color: var(--text-primary) !important;
+}
+
+/* Switches */
+.form-check-input {
+  background-color: rgba(6, 20, 35, 0.8) !important;
+  border-color: rgba(0, 232, 123, 0.2) !important;
+  transition: all 0.3s ease;
+}
+
+.form-check-input:checked {
+  background-color: var(--aurora-teal) !important;
+  border-color: var(--aurora-teal) !important;
+  box-shadow: 0 0 10px rgba(0, 201, 167, 0.5), 0 0 20px rgba(0, 232, 123, 0.15) !important;
+}
+
+.form-check-input:focus {
+  box-shadow: 0 0 8px rgba(0, 232, 123, 0.25) !important;
+  border-color: var(--aurora-green) !important;
+}
+
+/* Range sliders */
+.form-range::-webkit-slider-thumb {
+  background: linear-gradient(180deg, var(--aurora-green), var(--aurora-teal)) !important;
+  box-shadow: 0 0 10px rgba(0, 232, 123, 0.6), 0 0 20px rgba(0, 232, 123, 0.2) !important;
+  border: 2px solid rgba(200, 240, 255, 0.2) !important;
+  border-radius: 50%;
+}
+
+.form-range::-moz-range-thumb {
+  background: linear-gradient(180deg, var(--aurora-green), var(--aurora-teal)) !important;
+  box-shadow: 0 0 10px rgba(0, 232, 123, 0.6), 0 0 20px rgba(0, 232, 123, 0.2) !important;
+  border: 2px solid rgba(200, 240, 255, 0.2) !important;
+  border-radius: 50%;
+}
+
+.form-range::-webkit-slider-runnable-track {
+  background: linear-gradient(90deg, rgba(0, 232, 123, 0.15), rgba(0, 212, 255, 0.12)) !important;
+  border: 1px solid rgba(0, 232, 123, 0.1);
+  border-radius: 6px;
+  height: 6px;
+}
+
+.form-range::-moz-range-track {
+  background: linear-gradient(90deg, rgba(0, 232, 123, 0.15), rgba(0, 212, 255, 0.12)) !important;
+  border: 1px solid rgba(0, 232, 123, 0.1);
+  border-radius: 6px;
+  height: 6px;
+}
+
+/* Input group */
+.input-group-text {
+  background: rgba(0, 232, 123, 0.06) !important;
+  border-color: rgba(0, 232, 123, 0.12) !important;
+  color: var(--aurora-ice) !important;
+  border-radius: 10px 0 0 10px !important;
+}
+
+/* --- 14. Dropdowns --- */
+.dropdown-menu {
+  background: rgba(6, 20, 35, 0.97) !important;
+  border: 1px solid var(--border-aurora) !important;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.6), 0 0 25px rgba(0, 232, 123, 0.06) !important;
+  border-radius: 12px !important;
+  overflow: hidden;
+}
+
+.dropdown-item {
+  color: var(--text-primary) !important;
+  transition: all 0.25s ease;
+}
+
+.dropdown-item:hover,
+.dropdown-item:focus {
+  background: linear-gradient(90deg, rgba(0, 232, 123, 0.08), transparent) !important;
+  color: var(--aurora-green) !important;
+  padding-left: 1.4rem;
+}
+
+.dropdown-toggle {
+  border-color: rgba(0, 232, 123, 0.2) !important;
+}
+
+/* --- 15. Alerts --- */
+.alert-warning {
+  background: rgba(220, 170, 50, 0.06) !important;
+  border: 1px solid rgba(220, 170, 50, 0.25) !important;
+  color: #ddaa44 !important;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 0 12px rgba(220, 170, 50, 0.06) !important;
+  border-radius: 12px !important;
+}
+
+/* --- 16. Footer --- */
+footer {
+  color: var(--text-secondary) !important;
+  position: relative;
+  z-index: 1;
+}
+
+footer p,
+footer i {
+  color: var(--text-secondary) !important;
+}
+
+footer a {
+  color: var(--aurora-cyan) !important;
+  text-shadow: 0 0 8px rgba(0, 212, 255, 0.3);
+}
+
+footer a:hover {
+  text-shadow: 0 0 12px rgba(0, 212, 255, 0.6), 0 0 25px rgba(0, 232, 123, 0.2);
+}
+
+/* --- 17. Scrollbar --- */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--aurora-teal) rgba(4, 12, 20, 0.3);
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(4, 12, 20, 0.3);
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, var(--aurora-green), var(--aurora-cyan), var(--aurora-purple));
+  border-radius: 6px;
+  box-shadow: 0 0 6px rgba(0, 232, 123, 0.4);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #33ff99, #33ddff, #aa77ff);
+  box-shadow: 0 0 12px rgba(0, 232, 123, 0.6);
+}
+
+/* --- 18. Animations --- */
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes shimmer {
+  0% { left: -100%; }
+  100% { left: 200%; }
+}
+
+/* Main aurora drift in the sky */
+@keyframes aurora-drift {
+  0% {
+    transform: translateX(-5%) translateY(0) scale(1);
+    opacity: 1;
+  }
+  25% {
+    transform: translateX(3%) translateY(-2%) scale(1.05);
+    opacity: 0.9;
+  }
+  50% {
+    transform: translateX(-2%) translateY(1%) scale(0.98);
+    opacity: 1.05;
+  }
+  75% {
+    transform: translateX(4%) translateY(-1%) scale(1.02);
+    opacity: 0.95;
+  }
+  100% {
+    transform: translateX(-3%) translateY(2%) scale(1);
+    opacity: 1;
+  }
+}
+
+/* Aurora text color flow */
+@keyframes aurora-text-flow {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Navbar aurora slide */
+@keyframes aurora-slide {
+  0% { background-position: 0% 0%; }
+  100% { background-position: 200% 0%; }
+}
+
+/* Card internal aurora shift */
+@keyframes card-aurora-shift {
+  0% {
+    opacity: 1;
+    background:
+      radial-gradient(ellipse 60% 40% at 20% 0%, rgba(0, 232, 123, 0.03) 0%, transparent 70%),
+      radial-gradient(ellipse 50% 30% at 80% 0%, rgba(0, 212, 255, 0.02) 0%, transparent 70%);
+  }
+  50% {
+    opacity: 0.8;
+    background:
+      radial-gradient(ellipse 60% 40% at 50% 0%, rgba(0, 212, 255, 0.03) 0%, transparent 70%),
+      radial-gradient(ellipse 50% 30% at 30% 0%, rgba(153, 102, 255, 0.02) 0%, transparent 70%);
+  }
+  100% {
+    opacity: 1;
+    background:
+      radial-gradient(ellipse 60% 40% at 70% 0%, rgba(0, 232, 123, 0.025) 0%, transparent 70%),
+      radial-gradient(ellipse 50% 30% at 20% 0%, rgba(0, 212, 255, 0.02) 0%, transparent 70%);
+  }
+}
+
+/* Star twinkle */
+@keyframes stars-twinkle {
+  0% { opacity: 0.6; }
+  50% { opacity: 0.9; }
+  100% { opacity: 0.6; }
+}
+
+/* Card border breathing */
+@keyframes aurora-breathe {
+  0%, 100% {
+    border-color: rgba(0, 232, 123, 0.15);
+  }
+  50% {
+    border-color: rgba(0, 212, 255, 0.25);
+  }
+}
+
+.card {
+  animation: aurora-breathe 8s ease-in-out infinite;
+}
+
+/* Resource header hover glow */
+button.list-group-item.bg-success:hover,
+.list-group-item.bg-success:hover {
+  box-shadow:
+    0 0 25px rgba(0, 232, 123, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.15) !important;
+  transform: translateX(3px);
+}
+
+/* Eval item hover */
+.list-group-item[style*="cursor: pointer"]:hover {
+  box-shadow: inset 3px 0 0 var(--aurora-teal), 0 0 12px rgba(0, 232, 123, 0.06) !important;
+}
+
+/* --- 19. Theme Selector (navbar) --- */
+#theme-selector {
+  display: flex;
+  gap: 0.25rem;
+  align-items: center;
+}
+
+#theme-selector .btn {
+  padding: 0.25rem 0.6rem;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border-radius: 8px;
+}
+
+#theme-selector .btn-check:checked + .btn-outline-primary {
+  background: linear-gradient(135deg, rgba(0, 232, 123, 0.2), rgba(0, 212, 255, 0.12)) !important;
+  color: #fff !important;
+  box-shadow: 0 0 12px rgba(0, 232, 123, 0.4) !important;
+  border-color: var(--aurora-teal) !important;
+}
+
+/* --- 20. Misc / Utility Overrides --- */
+.fs-5 {
+  color: var(--text-primary) !important;
+}
+
+.gap-5 > div {
+  color: var(--text-primary);
+}
+
+/* Average - aurora gradient text */
+#average {
+  background: linear-gradient(90deg, var(--aurora-green), var(--aurora-cyan));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  font-weight: 700;
+  filter: drop-shadow(0 0 8px rgba(0, 232, 123, 0.5));
+}
+
+/* Rank & ECTS */
+#rank, #ects {
+  color: var(--aurora-cyan) !important;
+  font-weight: 600;
+  text-shadow: 0 0 8px rgba(0, 212, 255, 0.4);
+}
+
+/* Notes repartition popup */
+#notesrepar-note {
+  color: var(--aurora-green) !important;
+  font-weight: 700;
+  text-shadow: 0 0 6px rgba(0, 232, 123, 0.4);
+}
+
+#notesrepar-position {
+  color: var(--aurora-cyan) !important;
+  font-weight: 600;
+}
+
+#notesrepar-coef {
+  color: var(--text-secondary) !important;
+}
+
+/* --- 21. Selection Highlight --- */
+::selection {
+  background: rgba(0, 232, 123, 0.3);
+  color: #fff;
+}
+
+::-moz-selection {
+  background: rgba(0, 232, 123, 0.3);
+  color: #fff;
+}
+
+/* --- 22. Responsive --- */
+@media (max-width: 768px) {
+  .card {
+    border-radius: 10px !important;
+    backdrop-filter: blur(10px);
+  }
+
+  .card::after {
+    display: none;
+  }
+
+  body::before {
+    display: none;
+  }
+
+  body::after {
+    animation: none;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    letter-spacing: 0.04em;
+  }
+
+  #semester_title {
+    font-size: 1.3rem;
+    animation: none;
+    filter: none;
+    -webkit-text-fill-color: var(--aurora-green);
+    background: none;
+  }
+}
+
+/* --- 23. Performance Fallback --- */
+@supports not (backdrop-filter: blur(10px)) {
+  .card {
+    background: rgba(6, 20, 35, 0.96) !important;
+  }
+  #popup-content {
+    background: rgba(6, 20, 35, 0.98) !important;
+  }
+}

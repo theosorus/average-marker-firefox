@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settings</title>
+    <script src="bootstrap/bootstrap.bundle.min.js"></script>
+    <link rel="stylesheet" href="bootstrap/bootstrap.min.css">
+</head>
+<body data-bs-theme="dark" class="text-center">
+    <nav class="navbar bg-body-tertiary">
+        <div class="container-fluid">
+          <a class="navbar-brand">Paramètres</a>
+        </div>
+      </nav>
+
+      <div class="card text-start p-4 m-4" style="margin-left: auto !important; margin-right: auto !important; min-width: 40rem; width: 50%;">
+        <div data-bs-spy="scroll" data-bs-target="#list-example" data-bs-smooth-scroll="true" class="scrollspy-example" tabindex="0">
+          <h4 id="list-item-1">Général</h4>
+  
+          <h6>URL</h6>
+          <div class="mb-3 ms-2" style="width: 35rem;">
+              <label for="siteUrl" class="form-label">Entrez ici l'URL du site de notes de votre IUT</label>
+              <div class="input-group">
+                  <span class="input-group-text" id="basic-addon3">https://</span>
+                  <input type="text" class="form-control" id="siteUrl" aria-describedby="basic-addon3 basic-addon4" placeholder="notes.iut.u-bordeaux.fr">
+              </div>
+              <div class="form-text" id="basic-addon4">Veuillez ne pas inclure de slash dans l'adresse. Exemple : notes.iut.u-bordeaux.fr</div>
+          </div><br><br>
+
+          
+
+
+
+          <h4 id="list-item-2">Apparence</h4>
+
+          <h6>Thème</h6>
+          <div class="btn-group ms-2" role="group" aria-label="Basic radio toggle button group">
+              <input type="radio" class="btn-check" name="themeSelector" id="dark" autocomplete="off" value="dark" checked>
+              <label class="btn btn-outline-primary" for="dark">Sombre</label>
+
+              <input type="radio" class="btn-check" name="themeSelector" id="light" autocomplete="off" value="light">
+              <label class="btn btn-outline-primary" for="light">Clair</label>
+
+              <input type="radio" class="btn-check" name="themeSelector" id="futuristic" autocomplete="off" value="futuristic">
+              <label class="btn btn-outline-primary" for="futuristic">Futuriste</label>
+
+              <input type="radio" class="btn-check" name="themeSelector" id="retrowave" autocomplete="off" value="retrowave">
+              <label class="btn btn-outline-primary" for="retrowave">Retrowave</label>
+
+              <input type="radio" class="btn-check" name="themeSelector" id="aurora" autocomplete="off" value="aurora">
+              <label class="btn btn-outline-primary" for="aurora">Aurora</label>
+
+              <input type="radio" class="btn-check" name="themeSelector" id="cosmos" autocomplete="off" value="cosmos">
+              <label class="btn btn-outline-primary" for="cosmos">Cosmos</label>
+
+              <input type="radio" class="btn-check" name="themeSelector" id="neoncity" autocomplete="off" value="neoncity">
+              <label class="btn btn-outline-primary" for="neoncity">Neon City</label>
+          </div><br><br>
+
+
+          <h6>Affichage des catégories</h6>
+          <div class="form-check form-switch ms-2">
+              <input class="form-check-input" type="checkbox" role="switch" id="displayRessources" checked>
+              <label class="form-check-label" for="displayRessources">Afficher les ressources</label>
+          </div>
+
+          <div class="form-check form-switch ms-2">
+              <input class="form-check-input" type="checkbox" role="switch" id="displaySaes" checked>
+              <label class="form-check-label" for="displaySaes">Afficher les SAÉs</label>
+          </div>
+
+          <div class="form-check form-switch ms-2">
+              <input class="form-check-input" type="checkbox" role="switch" id="displayUes" checked>
+              <label class="form-check-label" for="displayUes">Afficher les UEs</label>
+          </div><br><br>
+
+
+          <h6>Epaisseur des lignes</h6>
+          <div class="ms-2">
+            <label for="ressourcePaddingRange" class="form-label">Ressources</label><br>
+            <input type="range" style="max-width: 20rem;" class="form-range" min="0" max="4" value="2" id="ressourcePaddingRange"><br>
+            <label for="evalPaddingRange" class="form-label">Evaluations</label><br>
+            <input type="range" style="max-width: 20rem;" class="form-range" min="0" max="4" value="1" id="evalPaddingRange">
+          </div>
+          <h6>Espacement entre les ressources</h6>
+          <div class="ms-2">
+            <input type="range" style="max-width: 20rem;" class="form-range" min="0" max="5" value="2" id="ressourceGapRange">
+          </div>
+
+          <!-- Exemple of what it the settings will look like -->
+          <div id="ressourceExample" class="d-flex flex-column gap-2">
+            <ul class="list-group">
+              <button id="ressourcePaddingExample" class="list-group-item bg-success d-flex justify-content-between text-light">
+                  <div>R4.01 - Ressource</div>
+                  <div>15.06</div>
+              </button>
+              <li id="evalPaddingExample" class="list-group-item d-flex gap-5 pt-1 pb-1 pl-2 pr-2" title="Min. 06.00, Max 18.00">
+                  <div>Eval Exemple 1</div>
+                  <div class="d-flex align-items-center gap-2" style="margin-left: auto; min-width: 2.4rem;">14.47</div>
+                  <div class="text-secondary d-flex align-items-center" style="min-width: 4.9rem;">Moy. 14.62</div>
+                  <div class="text-secondary d-flex align-items-center" style="min-width: 5rem;">Coef. 00.50</div>
+              </li>
+              <li id="evalPaddingExample" class="list-group-item d-flex gap-5 pt-1 pb-1 pl-2 pr-2" title="Min. 04.00, Max 18.00">
+                  <div>TD Exemple</div>
+                  <div class="d-flex align-items-center gap-2" style="margin-left: auto; min-width: 2.4rem;">08.72</div>
+                  <div class="text-secondary d-flex align-items-center" style="min-width: 4.9rem;">Moy. 11.94</div>
+                  <div class="text-secondary d-flex align-items-center" style="min-width: 5rem;">Coef. 00.50</div>
+              </li>
+              <li id="evalPaddingExample" class="list-group-item d-flex gap-5 pt-1 pb-1 pl-2 pr-2" title="Min. 00.00, Max 20.00">
+                  <div>Eval Exemple 2</div>
+                  <div class="d-flex align-items-center gap-2" style="margin-left: auto; min-width: 2.4rem;">16.00</div>
+                  <div class="text-secondary d-flex align-items-center" style="min-width: 4.9rem;">Moy. 12.34</div>
+                  <div class="text-secondary d-flex align-items-center" style="min-width: 5rem;">Coef. 01.00</div>
+              </li>
+              <li id="evalPaddingExample" class="list-group-item d-flex gap-5 pt-1 pb-1 pl-2 pr-2" title="Min. 02.00, Max 20.00">
+                  <div>DS Exemple</div>
+                  <div class="d-flex align-items-center gap-2" style="margin-left: auto; min-width: 2.4rem;">16.32</div>
+                  <div class="text-secondary d-flex align-items-center" style="min-width: 4.9rem;">Moy. 11.24</div>
+                  <div class="text-secondary d-flex align-items-center" style="min-width: 5rem;">Coef. 02.00</div>
+              </li>
+            </ul>
+            <ul class="list-group">
+              <button id="ressourcePaddingExample" class="list-group-item bg-success d-flex justify-content-between text-light">
+                  <div>R4.02 - Ressource</div>
+                  <div>15.06</div>
+              </button>
+            </ul>
+          </div>
+          <br><br>
+
+
+
+
+          <h4 id="list-item-4">Comportements par défaut</h4>
+
+          <h6 class="mt-1">Ressources</h6>
+          <div class="form-check form-switch ms-2">
+              <input class="form-check-input" type="checkbox" role="switch" id="ressourcesDevelopped" checked>
+              <label class="form-check-label" for="flexSwitchCheckChecked">Ressources développées par défaut</label>
+          </div>
+
+          <h6 class="mt-1">SAÉs</h6>
+          <div class="form-check form-switch ms-2">
+              <input class="form-check-input" type="checkbox" role="switch" id="saesDevelopped" checked>
+              <label class="form-check-label" for="saesDevelopped">SAÉs développées par défaut</label>
+          </div>
+
+          <h6 class="mt-1">UEs</h6>
+          <div class="form-check form-switch ms-2">
+              <input class="form-check-input" type="checkbox" role="switch" id="uesDevelopped">
+              <label class="form-check-label" for="uesDevelopped">UEs développées par défaut</label>
+          </div>
+
+          <div class="form-check form-switch ms-2">
+              <input class="form-check-input" type="checkbox" role="switch" id="uesRessourcesDevelopped">
+              <label class="form-check-label" for="uesRessourcesDevelopped">Ressources dans les UEs développées par défaut</label>
+          </div><br><br>
+
+
+
+
+          <h4 id="list-item-3">Coefs UEs</h4>
+          <h6>Remplir les coefs des UEs</h6>
+          <div class="ms-2">
+            <div class="form-text">
+              Assurez-vous d'être connecté au site de notes, puis cliquez sur le bouton ci-dessous<br>
+              pour récupérer les informations des différents semestres. Notez que des coefs auront<br>
+              besoin d'être ajoutés au fur et à mesure que les DS sont ajoutés au site. Un message<br>
+              d'alerte vous préviendra si c'est le cas.<br>
+              ATTENTION ! L'ordre des ressources n'est pas le même que sur le bulletin de notes.
+            </div>
+            <button id="dataRequestButton" class="btn btn-primary mt-2">Récupérer les données</button>
+
+            <div class="dropdown mt-2">
+              <button id="semesterSelectionButton" class="btn btn-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" disabled>
+                Sélectionnez un semestre
+              </button>
+              <ul id="semesterSelection" class="dropdown-menu">
+              </ul>
+            </div>
+
+            <div class="spinner-grow mt-2" id="semestersLoading" role="status" style="display: none">
+              <span class="visually-hidden">Loading...</span>
+            </div>
+
+            <div id="uesCoefs" style="margin-left: auto; margin-right: auto; width: 50rem;">
+              
+            </div>
+
+          </div>
+        </div>
+      </div>
+    <script src="settings/init-local-storage.js"></script>
+    <script src="settings/update-ues.js"></script>
+    <script src="settings.js"></script>
+</body>
+</html>

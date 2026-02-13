@@ -1,0 +1,1149 @@
+/* ======================================
+   COSMOS THEME
+   Deep Space · Nebulae · Shooting Stars
+   Gravitational Lensing · Constellations
+   ====================================== */
+
+/* --- 1. CSS Custom Properties --- */
+:root {
+  --cosmo-white: #f0f0ff;
+  --cosmo-star: #ffe8c0;
+  --cosmo-gold: #ffc864;
+  --cosmo-nebula-pink: #e84393;
+  --cosmo-nebula-blue: #6c5ce7;
+  --cosmo-supernova: #fd79a8;
+  --cosmo-plasma: #a29bfe;
+  --cosmo-comet: #74b9ff;
+  --cosmo-galaxy: #0984e3;
+  --cosmo-void: #020010;
+  --bg-space: #030014;
+  --bg-nebula: #05001e;
+  --bg-deep: #080028;
+  --bg-card: rgba(8, 4, 40, 0.6);
+  --text-primary: #e8e4ff;
+  --text-secondary: #9890c8;
+  --border-cosmo: rgba(162, 155, 254, 0.15);
+  --glow-nebula: 0 0 20px rgba(232, 67, 147, 0.4), 0 0 50px rgba(232, 67, 147, 0.1);
+  --glow-plasma: 0 0 20px rgba(162, 155, 254, 0.5), 0 0 50px rgba(162, 155, 254, 0.15);
+  --glow-comet: 0 0 20px rgba(116, 185, 255, 0.5), 0 0 45px rgba(116, 185, 255, 0.15);
+  --glow-gold: 0 0 15px rgba(255, 200, 100, 0.5), 0 0 35px rgba(255, 200, 100, 0.15);
+}
+
+/* --- 2. Body & Deep Space Foundation --- */
+body {
+  background: var(--bg-space) !important;
+  background-attachment: fixed !important;
+  color: var(--text-primary) !important;
+  min-height: 100vh;
+  position: relative;
+  overflow-x: hidden;
+  font-family: 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif !important;
+}
+
+/* ★ Starfield Layer — hundreds of stars via radial-gradients ★ */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image:
+    /* Bright stars */
+    radial-gradient(2px 2px at 7% 12%, rgba(255, 255, 255, 0.9), transparent),
+    radial-gradient(2px 2px at 15% 68%, rgba(255, 232, 192, 0.85), transparent),
+    radial-gradient(1.5px 1.5px at 23% 34%, rgba(255, 255, 255, 0.7), transparent),
+    radial-gradient(2px 2px at 31% 89%, rgba(200, 200, 255, 0.8), transparent),
+    radial-gradient(1px 1px at 38% 5%, rgba(255, 255, 255, 0.6), transparent),
+    radial-gradient(2.5px 2.5px at 42% 52%, rgba(255, 232, 192, 0.95), transparent),
+    radial-gradient(1px 1px at 48% 77%, rgba(255, 255, 255, 0.5), transparent),
+    radial-gradient(1.5px 1.5px at 55% 21%, rgba(200, 200, 255, 0.7), transparent),
+    radial-gradient(2px 2px at 62% 44%, rgba(255, 255, 255, 0.8), transparent),
+    radial-gradient(1px 1px at 68% 91%, rgba(255, 232, 192, 0.55), transparent),
+    radial-gradient(3px 3px at 73% 8%, rgba(255, 255, 255, 1), transparent),
+    radial-gradient(1px 1px at 78% 63%, rgba(200, 200, 255, 0.6), transparent),
+    radial-gradient(2px 2px at 84% 37%, rgba(255, 255, 255, 0.75), transparent),
+    radial-gradient(1.5px 1.5px at 89% 82%, rgba(255, 232, 192, 0.7), transparent),
+    radial-gradient(1px 1px at 94% 15%, rgba(255, 255, 255, 0.5), transparent),
+    /* Medium stars */
+    radial-gradient(1px 1px at 3% 45%, rgba(255, 255, 255, 0.4), transparent),
+    radial-gradient(1px 1px at 11% 28%, rgba(200, 200, 255, 0.35), transparent),
+    radial-gradient(1px 1px at 19% 55%, rgba(255, 255, 255, 0.3), transparent),
+    radial-gradient(1.5px 1.5px at 27% 72%, rgba(255, 232, 192, 0.5), transparent),
+    radial-gradient(1px 1px at 35% 18%, rgba(255, 255, 255, 0.35), transparent),
+    radial-gradient(1px 1px at 44% 95%, rgba(200, 200, 255, 0.3), transparent),
+    radial-gradient(1px 1px at 51% 38%, rgba(255, 255, 255, 0.4), transparent),
+    radial-gradient(1px 1px at 59% 62%, rgba(255, 232, 192, 0.35), transparent),
+    radial-gradient(1px 1px at 66% 7%, rgba(255, 255, 255, 0.45), transparent),
+    radial-gradient(1px 1px at 74% 48%, rgba(200, 200, 255, 0.3), transparent),
+    radial-gradient(1px 1px at 82% 73%, rgba(255, 255, 255, 0.35), transparent),
+    radial-gradient(1px 1px at 91% 55%, rgba(255, 232, 192, 0.3), transparent),
+    /* Dim stars */
+    radial-gradient(1px 1px at 5% 80%, rgba(255, 255, 255, 0.2), transparent),
+    radial-gradient(1px 1px at 16% 3%, rgba(255, 255, 255, 0.15), transparent),
+    radial-gradient(1px 1px at 28% 47%, rgba(255, 255, 255, 0.2), transparent),
+    radial-gradient(1px 1px at 40% 30%, rgba(255, 255, 255, 0.18), transparent),
+    radial-gradient(1px 1px at 53% 85%, rgba(255, 255, 255, 0.15), transparent),
+    radial-gradient(1px 1px at 67% 25%, rgba(255, 255, 255, 0.2), transparent),
+    radial-gradient(1px 1px at 76% 60%, rgba(255, 255, 255, 0.18), transparent),
+    radial-gradient(1px 1px at 87% 10%, rgba(255, 255, 255, 0.15), transparent),
+    radial-gradient(1px 1px at 96% 42%, rgba(255, 255, 255, 0.2), transparent),
+    radial-gradient(1px 1px at 33% 58%, rgba(255, 255, 255, 0.15), transparent);
+  pointer-events: none;
+  z-index: 0;
+  animation: stars-pulse 4s ease-in-out infinite alternate;
+}
+
+/* ★ Nebula Layer — colorful cosmic clouds ★ */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background:
+    /* Pink nebula cluster */
+    radial-gradient(ellipse 45% 35% at 15% 25%, rgba(232, 67, 147, 0.06) 0%, transparent 70%),
+    radial-gradient(ellipse 35% 25% at 25% 20%, rgba(253, 121, 168, 0.04) 0%, transparent 60%),
+    /* Blue-purple nebula */
+    radial-gradient(ellipse 50% 40% at 75% 60%, rgba(108, 92, 231, 0.07) 0%, transparent 70%),
+    radial-gradient(ellipse 40% 30% at 80% 55%, rgba(162, 155, 254, 0.04) 0%, transparent 60%),
+    /* Gold dust ribbon */
+    radial-gradient(ellipse 60% 15% at 50% 40%, rgba(255, 200, 100, 0.025) 0%, transparent 70%),
+    /* Teal distant nebula */
+    radial-gradient(ellipse 30% 25% at 60% 15%, rgba(116, 185, 255, 0.04) 0%, transparent 60%),
+    /* Deep void center */
+    radial-gradient(ellipse 25% 25% at 45% 45%, rgba(0, 0, 0, 0.3) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: 1;
+  animation: nebula-drift 30s ease-in-out infinite alternate;
+  filter: blur(30px);
+}
+
+/* --- 3. Shooting Stars --- */
+/* Three shooting star tracks at different angles and speeds */
+@keyframes shooting-star-1 {
+  0% {
+    transform: translateX(-100px) translateY(-100px) rotate(-35deg);
+    opacity: 0;
+  }
+  2% { opacity: 1; }
+  4% {
+    transform: translateX(calc(100vw + 200px)) translateY(calc(40vh)) rotate(-35deg);
+    opacity: 0;
+  }
+  100% { opacity: 0; }
+}
+
+@keyframes shooting-star-2 {
+  0%, 40% { opacity: 0; transform: translateX(-50px) translateY(-50px) rotate(-25deg); }
+  42% { opacity: 1; }
+  44% {
+    transform: translateX(calc(80vw + 100px)) translateY(calc(30vh)) rotate(-25deg);
+    opacity: 0;
+  }
+  100% { opacity: 0; }
+}
+
+@keyframes shooting-star-3 {
+  0%, 70% { opacity: 0; transform: translateX(-80px) translateY(-30px) rotate(-42deg); }
+  72% { opacity: 1; }
+  74% {
+    transform: translateX(calc(90vw + 150px)) translateY(calc(50vh)) rotate(-42deg);
+    opacity: 0;
+  }
+  100% { opacity: 0; }
+}
+
+/* --- 4. Typography --- */
+h1, h2, h3, h4, h5, h6,
+.card-title {
+  color: var(--cosmo-white) !important;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  text-shadow:
+    0 0 15px rgba(162, 155, 254, 0.6),
+    0 0 35px rgba(108, 92, 231, 0.2);
+  position: relative;
+}
+
+/* ★ Supernova text — the semester title is a galaxy ★ */
+#semester_title {
+  font-size: 1.7rem;
+  background: linear-gradient(
+    90deg,
+    var(--cosmo-comet) 0%,
+    var(--cosmo-plasma) 20%,
+    var(--cosmo-white) 40%,
+    var(--cosmo-gold) 55%,
+    var(--cosmo-supernova) 70%,
+    var(--cosmo-nebula-blue) 85%,
+    var(--cosmo-comet) 100%
+  );
+  background-size: 300% 100%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: galaxy-flow 6s ease-in-out infinite;
+  filter:
+    drop-shadow(0 0 15px rgba(162, 155, 254, 0.6))
+    drop-shadow(0 0 40px rgba(232, 67, 147, 0.2));
+  position: relative;
+}
+
+/* Orbiting ring around the title */
+#semester_title::before {
+  content: '';
+  display: block;
+  width: 140px;
+  height: 140px;
+  margin: -15px auto 15px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 50% 50%,
+      rgba(255, 200, 100, 0.5) 0%,
+      rgba(232, 67, 147, 0.3) 25%,
+      rgba(108, 92, 231, 0.2) 50%,
+      transparent 70%
+    );
+  box-shadow:
+    0 0 40px rgba(255, 200, 100, 0.3),
+    0 0 80px rgba(232, 67, 147, 0.15),
+    0 0 120px rgba(108, 92, 231, 0.1);
+  position: relative;
+  animation: star-breathe 5s ease-in-out infinite alternate;
+}
+
+/* Planetary ring around the star */
+#semester_title::after {
+  content: '';
+  position: absolute;
+  top: 42px;
+  left: 50%;
+  transform: translateX(-50%) rotateX(70deg);
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  border-top-color: rgba(255, 200, 100, 0.25);
+  border-right-color: rgba(162, 155, 254, 0.15);
+  border-bottom-color: rgba(232, 67, 147, 0.1);
+  animation: orbit-ring 12s linear infinite;
+  pointer-events: none;
+}
+
+.text-secondary {
+  color: var(--text-secondary) !important;
+}
+
+.text-light, .text-white {
+  color: var(--text-primary) !important;
+}
+
+a:not(.btn) {
+  color: var(--cosmo-comet) !important;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+a:not(.btn):hover {
+  color: var(--cosmo-gold) !important;
+  text-shadow: 0 0 15px rgba(255, 200, 100, 0.6);
+}
+
+/* --- 5. Navbar --- */
+.navbar {
+  background: linear-gradient(180deg, rgba(3, 0, 20, 0.97), rgba(5, 0, 30, 0.93)) !important;
+  border-bottom: none !important;
+  box-shadow:
+    0 1px 0 rgba(162, 155, 254, 0.1),
+    0 4px 30px rgba(108, 92, 231, 0.06) !important;
+  backdrop-filter: blur(20px) saturate(130%);
+  position: relative;
+  z-index: 100;
+}
+
+/* Animated cosmic ribbon under navbar */
+.navbar::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background:
+    linear-gradient(90deg,
+      transparent 0%,
+      var(--cosmo-comet) 15%,
+      var(--cosmo-plasma) 30%,
+      var(--cosmo-supernova) 50%,
+      var(--cosmo-gold) 65%,
+      var(--cosmo-nebula-blue) 80%,
+      transparent 100%
+    );
+  background-size: 200% 100%;
+  animation: cosmic-ribbon 8s linear infinite;
+  opacity: 0.5;
+}
+
+.navbar-brand,
+.navbar .navbar-brand {
+  color: var(--cosmo-white) !important;
+  text-transform: uppercase;
+  letter-spacing: 0.25em;
+  font-weight: 700;
+  text-shadow:
+    0 0 12px rgba(162, 155, 254, 0.7),
+    0 0 30px rgba(108, 92, 231, 0.3);
+  font-size: 1.1rem;
+}
+
+.bg-body-tertiary {
+  background: transparent !important;
+}
+
+/* --- 6. Cards — Nebula Glass Panels --- */
+.card {
+  background: var(--bg-card) !important;
+  backdrop-filter: blur(20px) saturate(120%);
+  -webkit-backdrop-filter: blur(20px) saturate(120%);
+  border: 1px solid var(--border-cosmo) !important;
+  border-radius: 20px !important;
+  box-shadow:
+    0 8px 40px rgba(0, 0, 0, 0.6),
+    0 0 1px rgba(162, 155, 254, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.04) !important;
+  transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+  color: var(--text-primary);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Nebula mist inside cards */
+.card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 80% 50% at 10% 0%, rgba(232, 67, 147, 0.025) 0%, transparent 70%),
+    radial-gradient(ellipse 60% 40% at 90% 100%, rgba(108, 92, 231, 0.02) 0%, transparent 70%),
+    radial-gradient(ellipse 50% 30% at 50% 50%, rgba(116, 185, 255, 0.015) 0%, transparent 60%);
+  pointer-events: none;
+  z-index: 0;
+  animation: card-nebula-shift 15s ease-in-out infinite alternate;
+}
+
+/* Top edge cosmic shimmer */
+.card::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg,
+    transparent 10%,
+    rgba(162, 155, 254, 0.3) 30%,
+    rgba(255, 200, 100, 0.2) 50%,
+    rgba(232, 67, 147, 0.2) 70%,
+    transparent 90%
+  );
+  pointer-events: none;
+  z-index: 2;
+}
+
+.card > * {
+  position: relative;
+  z-index: 1;
+}
+
+.card:hover {
+  box-shadow:
+    0 12px 50px rgba(0, 0, 0, 0.5),
+    0 0 40px rgba(162, 155, 254, 0.08),
+    0 0 80px rgba(108, 92, 231, 0.04),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06) !important;
+  border-color: rgba(162, 155, 254, 0.3) !important;
+  transform: translateY(-3px);
+}
+
+/* --- 7. Semester Buttons — Planets --- */
+.semestres .btn {
+  background: transparent !important;
+  border: 1px solid rgba(162, 155, 254, 0.25) !important;
+  color: var(--cosmo-white) !important;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-weight: 600;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+  border-radius: 50px !important;
+  padding: 0.5rem 1.5rem !important;
+}
+
+/* Orbital glow ring on hover */
+.semestres .btn::before {
+  content: '';
+  position: absolute;
+  inset: -3px;
+  border-radius: 50px;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0%,
+    var(--cosmo-plasma) 10%,
+    transparent 20%,
+    var(--cosmo-supernova) 40%,
+    transparent 50%,
+    var(--cosmo-comet) 65%,
+    transparent 75%,
+    var(--cosmo-gold) 90%,
+    transparent 100%
+  );
+  z-index: -1;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  animation: conic-spin 4s linear infinite;
+}
+
+.semestres .btn::after {
+  content: '';
+  position: absolute;
+  inset: 1px;
+  border-radius: 50px;
+  background: var(--bg-nebula);
+  z-index: -1;
+  transition: background 0.4s ease;
+}
+
+.semestres .btn:hover::before {
+  opacity: 1;
+}
+
+.semestres .btn:hover {
+  color: #fff !important;
+  text-shadow: 0 0 12px rgba(162, 155, 254, 0.7);
+  transform: translateY(-3px) scale(1.04);
+}
+
+.semestres .btn-primary {
+  background: linear-gradient(135deg, rgba(108, 92, 231, 0.12), rgba(162, 155, 254, 0.08)) !important;
+  box-shadow: var(--glow-plasma), inset 0 0 25px rgba(108, 92, 231, 0.05) !important;
+  border-color: rgba(162, 155, 254, 0.35) !important;
+}
+
+.semestres .btn-secondary {
+  border-color: rgba(162, 155, 254, 0.15) !important;
+  color: var(--text-secondary) !important;
+}
+
+.semestres .btn .fs-4 {
+  color: inherit !important;
+}
+
+/* --- 8. Resource Items --- */
+.list-group-item {
+  background: rgba(8, 4, 40, 0.45) !important;
+  border-color: rgba(162, 155, 254, 0.06) !important;
+  color: var(--text-primary) !important;
+  transition: all 0.35s cubic-bezier(0.23, 1, 0.32, 1);
+  border-left: none !important;
+  border-right: none !important;
+  border-radius: 0 !important;
+}
+
+.list-group-item:hover {
+  background: rgba(8, 4, 40, 0.75) !important;
+  box-shadow: inset 3px 0 0 var(--cosmo-plasma), 0 0 20px rgba(108, 92, 231, 0.06);
+  transform: translateX(2px);
+}
+
+/* Resource headers — nebula gradient */
+.list-group-item.bg-success,
+button.list-group-item.bg-success {
+  background: linear-gradient(135deg,
+    rgba(108, 92, 231, 0.7),
+    rgba(162, 155, 254, 0.55),
+    rgba(116, 185, 255, 0.5)
+  ) !important;
+  border-color: rgba(162, 155, 254, 0.3) !important;
+  box-shadow:
+    0 0 25px rgba(108, 92, 231, 0.15),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12) !important;
+  color: #fff !important;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
+  border-radius: 10px !important;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Stellar dust on resource headers */
+button.list-group-item.bg-success::after,
+.list-group-item.bg-success::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.08), transparent);
+  animation: stellar-sweep 7s ease-in-out infinite;
+}
+
+/* Grade < 8 : red dwarf */
+button[style*="background-color: rgb(180, 0, 0)"],
+button[style*="background-color: #b40000"] {
+  background: linear-gradient(135deg, rgba(232, 67, 100, 0.8), rgba(180, 40, 80, 0.8)) !important;
+  border-color: rgba(253, 121, 168, 0.4) !important;
+  box-shadow: var(--glow-nebula), inset 0 1px 0 rgba(255, 255, 255, 0.1) !important;
+  border-radius: 10px !important;
+}
+
+/* Grade 8-10 : yellow dwarf */
+button[style*="background-color: rgb(182, 117, 0)"],
+button[style*="background-color: #b67500"] {
+  background: linear-gradient(135deg, rgba(255, 200, 100, 0.7), rgba(200, 150, 50, 0.7)) !important;
+  border-color: rgba(255, 200, 100, 0.3) !important;
+  box-shadow: var(--glow-gold), inset 0 1px 0 rgba(255, 255, 255, 0.1) !important;
+  border-radius: 10px !important;
+  color: #1a0033 !important;
+  text-shadow: none;
+}
+
+/* --- 9. Badges --- */
+.badge.bg-success {
+  background: linear-gradient(135deg, var(--cosmo-comet), var(--cosmo-galaxy)) !important;
+  box-shadow: var(--glow-comet) !important;
+  color: #fff !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+  border: 1px solid rgba(116, 185, 255, 0.3);
+}
+
+.badge.bg-danger {
+  background: linear-gradient(135deg, var(--cosmo-supernova), var(--cosmo-nebula-pink)) !important;
+  box-shadow: var(--glow-nebula) !important;
+  color: #fff !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+  border: 1px solid rgba(253, 121, 168, 0.3);
+}
+
+.badge.bg-secondary {
+  background: linear-gradient(135deg, var(--cosmo-plasma), var(--cosmo-nebula-blue)) !important;
+  box-shadow: var(--glow-plasma) !important;
+  color: #fff !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+  border: 1px solid rgba(162, 155, 254, 0.3);
+}
+
+.badge.bg-primary {
+  background: linear-gradient(135deg, var(--cosmo-galaxy), #0066bb) !important;
+  box-shadow: 0 0 10px rgba(9, 132, 227, 0.4) !important;
+  border: 1px solid rgba(9, 132, 227, 0.3);
+}
+
+/* --- 10. Buttons --- */
+.btn-primary {
+  background: linear-gradient(135deg, rgba(108, 92, 231, 0.1), rgba(162, 155, 254, 0.08)) !important;
+  border: 1px solid rgba(162, 155, 254, 0.4) !important;
+  color: var(--cosmo-white) !important;
+  box-shadow: 0 0 12px rgba(162, 155, 254, 0.15) !important;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-weight: 600;
+  transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+  border-radius: 12px !important;
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-primary:hover,
+.btn-primary:focus {
+  background: rgba(108, 92, 231, 0.18) !important;
+  box-shadow: var(--glow-plasma) !important;
+  transform: translateY(-2px);
+  color: #fff !important;
+}
+
+.btn-danger {
+  background: linear-gradient(135deg, rgba(232, 67, 147, 0.08), rgba(253, 121, 168, 0.06)) !important;
+  border: 1px solid rgba(253, 121, 168, 0.4) !important;
+  color: var(--cosmo-supernova) !important;
+  box-shadow: 0 0 10px rgba(253, 121, 168, 0.1) !important;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-weight: 600;
+  transition: all 0.4s ease;
+  border-radius: 12px !important;
+}
+
+.btn-danger:hover,
+.btn-danger:focus {
+  background: rgba(232, 67, 147, 0.15) !important;
+  box-shadow: var(--glow-nebula) !important;
+  transform: translateY(-2px);
+  color: #fff !important;
+}
+
+.btn-secondary {
+  background: rgba(108, 92, 231, 0.05) !important;
+  border: 1px solid rgba(162, 155, 254, 0.25) !important;
+  color: var(--cosmo-white) !important;
+  transition: all 0.35s ease;
+  border-radius: 12px !important;
+}
+
+.btn-secondary:hover,
+.btn-secondary:focus {
+  background: rgba(108, 92, 231, 0.12) !important;
+  box-shadow: var(--glow-plasma) !important;
+  color: #fff !important;
+}
+
+.btn-success {
+  background: linear-gradient(135deg, rgba(116, 185, 255, 0.1), rgba(9, 132, 227, 0.08)) !important;
+  border: 1px solid var(--cosmo-comet) !important;
+  color: var(--cosmo-comet) !important;
+  border-radius: 12px !important;
+}
+
+.btn-outline-primary {
+  border-color: rgba(162, 155, 254, 0.35) !important;
+  color: var(--cosmo-white) !important;
+  border-radius: 12px !important;
+}
+
+.btn-outline-primary:hover,
+.btn-outline-primary.active,
+.btn-check:checked + .btn-outline-primary {
+  background: rgba(108, 92, 231, 0.18) !important;
+  color: #fff !important;
+  box-shadow: var(--glow-plasma) !important;
+}
+
+/* --- 11. Loading Spinner — Binary Star System --- */
+.spinner-grow,
+#loading.spinner-grow {
+  width: 3rem !important;
+  height: 3rem !important;
+  background: none !important;
+  border: 3px solid transparent !important;
+  border-top-color: var(--cosmo-gold) !important;
+  border-right-color: var(--cosmo-supernova) !important;
+  border-bottom-color: var(--cosmo-comet) !important;
+  border-left-color: var(--cosmo-plasma) !important;
+  border-radius: 50% !important;
+  animation: spin 0.7s linear infinite !important;
+  box-shadow:
+    0 0 25px rgba(255, 200, 100, 0.4),
+    0 0 60px rgba(162, 155, 254, 0.2),
+    inset 0 0 20px rgba(232, 67, 147, 0.15) !important;
+}
+
+/* --- 12. Popup — Cosmic Observatory --- */
+#popup-bg {
+  background: rgba(2, 0, 16, 0.92) !important;
+  backdrop-filter: blur(10px) !important;
+  -webkit-backdrop-filter: blur(10px) !important;
+}
+
+#popup-content {
+  background: linear-gradient(180deg, rgba(8, 4, 40, 0.97), rgba(5, 0, 30, 0.97)) !important;
+  border: 1px solid rgba(162, 155, 254, 0.3) !important;
+  border-radius: 20px !important;
+  box-shadow:
+    0 0 60px rgba(108, 92, 231, 0.12),
+    0 0 120px rgba(232, 67, 147, 0.06),
+    0 25px 60px rgba(0, 0, 0, 0.7) !important;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Cosmic accent line */
+#popup-content::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg,
+    transparent,
+    var(--cosmo-comet),
+    var(--cosmo-plasma),
+    var(--cosmo-supernova),
+    var(--cosmo-gold),
+    transparent
+  );
+  pointer-events: none;
+}
+
+#popup-content h4 {
+  color: var(--cosmo-white) !important;
+}
+
+/* Chart bars — cosmic colors */
+#notesrepar-data > div[style*="background-color: rgb(25, 135, 84)"] {
+  background: linear-gradient(180deg, var(--cosmo-plasma), var(--cosmo-nebula-blue)) !important;
+  box-shadow: 0 0 10px rgba(162, 155, 254, 0.4) !important;
+  border-radius: 4px 4px 0 0;
+}
+
+#notesrepar-data > div[style*="background-color: rgb(182, 117, 0)"] {
+  background: linear-gradient(180deg, var(--cosmo-gold), #cc9933) !important;
+  box-shadow: 0 0 8px rgba(255, 200, 100, 0.4) !important;
+  border-radius: 4px 4px 0 0;
+}
+
+#notesrepar-data > div[style*="background-color: rgb(180, 0, 0)"] {
+  background: linear-gradient(180deg, var(--cosmo-supernova), var(--cosmo-nebula-pink)) !important;
+  box-shadow: 0 0 8px rgba(232, 67, 147, 0.4) !important;
+  border-radius: 4px 4px 0 0;
+}
+
+#notesrepar-data > div[style*="background-color: #7171f4"],
+#notesrepar-data > div[style*="background-color: rgb(113, 113, 244)"] {
+  background: linear-gradient(180deg, var(--cosmo-comet), var(--cosmo-galaxy)) !important;
+  box-shadow: 0 0 8px rgba(116, 185, 255, 0.3) !important;
+  border-radius: 4px 4px 0 0;
+}
+
+/* Position bars */
+#notesrepar-range-superior {
+  background: linear-gradient(90deg, rgba(116, 185, 255, 0.4), rgba(162, 155, 254, 0.3)) !important;
+  border-radius: 6px 0 0 6px;
+}
+
+#notesrepar-range-current {
+  background: linear-gradient(90deg, var(--cosmo-plasma), var(--cosmo-supernova)) !important;
+  box-shadow: 0 0 15px rgba(162, 155, 254, 0.5) !important;
+}
+
+#notesrepar-range-inferior {
+  background: linear-gradient(90deg, rgba(162, 155, 254, 0.3), rgba(116, 185, 255, 0.4)) !important;
+  border-radius: 0 6px 6px 0;
+}
+
+/* --- 13. Accordion --- */
+.accordion-item {
+  background: var(--bg-card) !important;
+  border: 1px solid var(--border-cosmo) !important;
+  margin-bottom: 0.5rem;
+  border-radius: 14px !important;
+  overflow: hidden;
+}
+
+.accordion-button {
+  background: rgba(8, 4, 40, 0.8) !important;
+  color: var(--text-primary) !important;
+  letter-spacing: 0.05em;
+  border: none !important;
+  box-shadow: none !important;
+  transition: all 0.35s ease;
+}
+
+.accordion-button:not(.collapsed) {
+  background: linear-gradient(135deg, rgba(108, 92, 231, 0.06), rgba(162, 155, 254, 0.04)) !important;
+  color: var(--cosmo-white) !important;
+  box-shadow: inset 0 -1px 0 rgba(162, 155, 254, 0.15) !important;
+}
+
+.accordion-button::after {
+  filter: invert(1) hue-rotate(220deg) brightness(1.4) saturate(1.5);
+}
+
+.accordion-body {
+  background: rgba(3, 0, 20, 0.5) !important;
+  color: var(--text-primary);
+}
+
+.accordion-collapse {
+  border-top: 1px solid var(--border-cosmo) !important;
+}
+
+/* --- 14. Form Controls --- */
+.form-control,
+.form-select {
+  background: rgba(8, 4, 40, 0.7) !important;
+  border: 1px solid rgba(162, 155, 254, 0.12) !important;
+  color: var(--text-primary) !important;
+  transition: all 0.35s ease;
+  border-radius: 12px !important;
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--cosmo-plasma) !important;
+  box-shadow: 0 0 15px rgba(162, 155, 254, 0.35), 0 0 30px rgba(108, 92, 231, 0.1) !important;
+  outline: none !important;
+  background: rgba(8, 4, 40, 0.9) !important;
+}
+
+.form-control::placeholder {
+  color: var(--text-secondary) !important;
+  opacity: 0.5;
+}
+
+.form-label, .form-text { color: var(--text-secondary) !important; }
+.form-check-label { color: var(--text-primary) !important; }
+
+/* Switches */
+.form-check-input {
+  background-color: rgba(8, 4, 40, 0.8) !important;
+  border-color: rgba(162, 155, 254, 0.2) !important;
+  transition: all 0.3s ease;
+}
+
+.form-check-input:checked {
+  background-color: var(--cosmo-nebula-blue) !important;
+  border-color: var(--cosmo-nebula-blue) !important;
+  box-shadow: 0 0 12px rgba(108, 92, 231, 0.6), 0 0 25px rgba(108, 92, 231, 0.2) !important;
+}
+
+.form-check-input:focus {
+  box-shadow: 0 0 10px rgba(162, 155, 254, 0.3) !important;
+  border-color: var(--cosmo-plasma) !important;
+}
+
+/* Range sliders */
+.form-range::-webkit-slider-thumb {
+  background: radial-gradient(circle, var(--cosmo-gold), var(--cosmo-supernova)) !important;
+  box-shadow: 0 0 12px rgba(255, 200, 100, 0.7), 0 0 25px rgba(232, 67, 147, 0.3) !important;
+  border: 2px solid rgba(255, 255, 255, 0.15) !important;
+  border-radius: 50%;
+}
+
+.form-range::-moz-range-thumb {
+  background: radial-gradient(circle, var(--cosmo-gold), var(--cosmo-supernova)) !important;
+  box-shadow: 0 0 12px rgba(255, 200, 100, 0.7), 0 0 25px rgba(232, 67, 147, 0.3) !important;
+  border: 2px solid rgba(255, 255, 255, 0.15) !important;
+  border-radius: 50%;
+}
+
+.form-range::-webkit-slider-runnable-track {
+  background: linear-gradient(90deg, rgba(108, 92, 231, 0.15), rgba(232, 67, 147, 0.1), rgba(116, 185, 255, 0.12)) !important;
+  border: 1px solid rgba(162, 155, 254, 0.1);
+  border-radius: 6px;
+  height: 6px;
+}
+
+.form-range::-moz-range-track {
+  background: linear-gradient(90deg, rgba(108, 92, 231, 0.15), rgba(232, 67, 147, 0.1), rgba(116, 185, 255, 0.12)) !important;
+  border: 1px solid rgba(162, 155, 254, 0.1);
+  border-radius: 6px;
+  height: 6px;
+}
+
+.input-group-text {
+  background: rgba(108, 92, 231, 0.06) !important;
+  border-color: rgba(162, 155, 254, 0.12) !important;
+  color: var(--cosmo-white) !important;
+  border-radius: 12px 0 0 12px !important;
+}
+
+/* --- 15. Dropdowns --- */
+.dropdown-menu {
+  background: rgba(8, 4, 40, 0.97) !important;
+  border: 1px solid var(--border-cosmo) !important;
+  backdrop-filter: blur(20px);
+  box-shadow: 0 8px 40px rgba(0, 0, 0, 0.7), 0 0 30px rgba(108, 92, 231, 0.06) !important;
+  border-radius: 14px !important;
+  overflow: hidden;
+}
+
+.dropdown-item {
+  color: var(--text-primary) !important;
+  transition: all 0.25s ease;
+}
+
+.dropdown-item:hover,
+.dropdown-item:focus {
+  background: linear-gradient(90deg, rgba(108, 92, 231, 0.1), transparent) !important;
+  color: var(--cosmo-plasma) !important;
+  padding-left: 1.5rem;
+}
+
+.dropdown-toggle { border-color: rgba(162, 155, 254, 0.2) !important; }
+
+/* --- 16. Alerts --- */
+.alert-warning {
+  background: rgba(255, 200, 100, 0.05) !important;
+  border: 1px solid rgba(255, 200, 100, 0.2) !important;
+  color: var(--cosmo-gold) !important;
+  backdrop-filter: blur(10px);
+  border-radius: 14px !important;
+}
+
+/* --- 17. Footer --- */
+footer {
+  color: var(--text-secondary) !important;
+  position: relative;
+  z-index: 2;
+}
+
+footer p, footer i { color: var(--text-secondary) !important; }
+
+footer a {
+  color: var(--cosmo-comet) !important;
+  text-shadow: 0 0 8px rgba(116, 185, 255, 0.3);
+}
+
+footer a:hover {
+  color: var(--cosmo-gold) !important;
+  text-shadow: 0 0 15px rgba(255, 200, 100, 0.5);
+}
+
+/* --- 18. Scrollbar — Galactic Trail --- */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--cosmo-plasma) rgba(3, 0, 20, 0.3);
+}
+
+::-webkit-scrollbar { width: 8px; height: 8px; }
+
+::-webkit-scrollbar-track { background: rgba(3, 0, 20, 0.3); }
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, var(--cosmo-supernova), var(--cosmo-plasma), var(--cosmo-comet));
+  border-radius: 6px;
+  box-shadow: 0 0 8px rgba(162, 155, 254, 0.4);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #ff88bb, #bbaaff, #88ccff);
+  box-shadow: 0 0 14px rgba(162, 155, 254, 0.7);
+}
+
+/* --- 19. Animations --- */
+@keyframes spin { to { transform: rotate(360deg); } }
+
+@keyframes galaxy-flow {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes cosmic-ribbon {
+  0% { background-position: 0% 0%; }
+  100% { background-position: 200% 0%; }
+}
+
+@keyframes stars-pulse {
+  0% { opacity: 0.7; }
+  50% { opacity: 0.95; }
+  100% { opacity: 0.7; }
+}
+
+@keyframes nebula-drift {
+  0% {
+    transform: scale(1) translateX(0) translateY(0);
+    filter: blur(30px) hue-rotate(0deg);
+  }
+  33% {
+    transform: scale(1.08) translateX(3%) translateY(-2%);
+    filter: blur(35px) hue-rotate(10deg);
+  }
+  66% {
+    transform: scale(0.95) translateX(-2%) translateY(1%);
+    filter: blur(28px) hue-rotate(-5deg);
+  }
+  100% {
+    transform: scale(1.03) translateX(1%) translateY(-1%);
+    filter: blur(32px) hue-rotate(5deg);
+  }
+}
+
+@keyframes card-nebula-shift {
+  0% {
+    background:
+      radial-gradient(ellipse 80% 50% at 10% 0%, rgba(232, 67, 147, 0.025) 0%, transparent 70%),
+      radial-gradient(ellipse 60% 40% at 90% 100%, rgba(108, 92, 231, 0.02) 0%, transparent 70%),
+      radial-gradient(ellipse 50% 30% at 50% 50%, rgba(116, 185, 255, 0.015) 0%, transparent 60%);
+  }
+  50% {
+    background:
+      radial-gradient(ellipse 80% 50% at 60% 0%, rgba(108, 92, 231, 0.025) 0%, transparent 70%),
+      radial-gradient(ellipse 60% 40% at 30% 100%, rgba(232, 67, 147, 0.02) 0%, transparent 70%),
+      radial-gradient(ellipse 50% 30% at 70% 50%, rgba(255, 200, 100, 0.012) 0%, transparent 60%);
+  }
+  100% {
+    background:
+      radial-gradient(ellipse 80% 50% at 10% 0%, rgba(232, 67, 147, 0.025) 0%, transparent 70%),
+      radial-gradient(ellipse 60% 40% at 90% 100%, rgba(108, 92, 231, 0.02) 0%, transparent 70%),
+      radial-gradient(ellipse 50% 30% at 50% 50%, rgba(116, 185, 255, 0.015) 0%, transparent 60%);
+  }
+}
+
+@keyframes star-breathe {
+  0% {
+    transform: scale(1);
+    box-shadow:
+      0 0 40px rgba(255, 200, 100, 0.3),
+      0 0 80px rgba(232, 67, 147, 0.15),
+      0 0 120px rgba(108, 92, 231, 0.1);
+  }
+  100% {
+    transform: scale(1.1);
+    box-shadow:
+      0 0 50px rgba(255, 200, 100, 0.45),
+      0 0 100px rgba(232, 67, 147, 0.2),
+      0 0 160px rgba(108, 92, 231, 0.15);
+  }
+}
+
+@keyframes orbit-ring {
+  to { transform: translateX(-50%) rotateX(70deg) rotate(360deg); }
+}
+
+@keyframes conic-spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes stellar-sweep {
+  0%, 55% { left: -100%; }
+  75% { left: 200%; }
+  100% { left: 200%; }
+}
+
+/* Card cosmic border breathe */
+@keyframes cosmic-breathe {
+  0%, 100% {
+    border-color: rgba(162, 155, 254, 0.12);
+  }
+  33% {
+    border-color: rgba(232, 67, 147, 0.18);
+  }
+  66% {
+    border-color: rgba(116, 185, 255, 0.16);
+  }
+}
+
+.card {
+  animation: cosmic-breathe 10s ease-in-out infinite;
+}
+
+/* Eval items hover */
+.list-group-item[style*="cursor: pointer"]:hover {
+  box-shadow: inset 3px 0 0 var(--cosmo-plasma), 0 0 15px rgba(108, 92, 231, 0.08) !important;
+}
+
+/* Resource header hover supernova flash */
+button.list-group-item.bg-success:hover,
+.list-group-item.bg-success:hover {
+  box-shadow:
+    0 0 35px rgba(108, 92, 231, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.15) !important;
+  transform: translateX(3px);
+}
+
+/* --- 20. Theme Selector --- */
+#theme-selector {
+  display: flex;
+  gap: 0.25rem;
+  align-items: center;
+}
+
+#theme-selector .btn {
+  padding: 0.25rem 0.6rem;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border-radius: 10px;
+}
+
+#theme-selector .btn-check:checked + .btn-outline-primary {
+  background: linear-gradient(135deg, rgba(108, 92, 231, 0.25), rgba(162, 155, 254, 0.15)) !important;
+  color: #fff !important;
+  box-shadow: 0 0 15px rgba(162, 155, 254, 0.4) !important;
+  border-color: var(--cosmo-plasma) !important;
+}
+
+/* --- 21. Misc Overrides --- */
+.fs-5 { color: var(--text-primary) !important; }
+.gap-5 > div { color: var(--text-primary); }
+
+/* Average — supernova gradient */
+#average {
+  background: linear-gradient(90deg, var(--cosmo-gold), var(--cosmo-supernova), var(--cosmo-plasma));
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  font-weight: 700;
+  filter: drop-shadow(0 0 10px rgba(255, 200, 100, 0.5));
+  animation: galaxy-flow 5s ease-in-out infinite;
+}
+
+#rank, #ects {
+  color: var(--cosmo-comet) !important;
+  font-weight: 600;
+  text-shadow: 0 0 10px rgba(116, 185, 255, 0.4);
+}
+
+#notesrepar-note {
+  color: var(--cosmo-gold) !important;
+  font-weight: 700;
+  text-shadow: 0 0 8px rgba(255, 200, 100, 0.4);
+}
+
+#notesrepar-position {
+  color: var(--cosmo-comet) !important;
+  font-weight: 600;
+}
+
+#notesrepar-coef { color: var(--text-secondary) !important; }
+
+/* --- 22. Selection --- */
+::selection {
+  background: rgba(108, 92, 231, 0.35);
+  color: #fff;
+}
+
+::-moz-selection {
+  background: rgba(108, 92, 231, 0.35);
+  color: #fff;
+}
+
+/* --- 23. Responsive --- */
+@media (max-width: 768px) {
+  .card {
+    border-radius: 14px !important;
+    backdrop-filter: blur(12px);
+  }
+
+  .card::before { display: none; }
+
+  body::before,
+  body::after {
+    animation: none;
+  }
+
+  body::after {
+    filter: blur(20px);
+  }
+
+  h1, h2, h3, h4, h5, h6 { letter-spacing: 0.04em; }
+
+  #semester_title {
+    font-size: 1.3rem;
+    animation: none;
+    filter: none;
+    -webkit-text-fill-color: var(--cosmo-plasma);
+    background: none;
+  }
+
+  #semester_title::before {
+    width: 80px;
+    height: 80px;
+    margin-bottom: 8px;
+  }
+
+  #semester_title::after { display: none; }
+
+  .semestres .btn {
+    border-radius: 12px !important;
+  }
+
+  .semestres .btn::before,
+  .semestres .btn::after { display: none; }
+}
+
+/* --- 24. Performance Fallback --- */
+@supports not (backdrop-filter: blur(10px)) {
+  .card { background: rgba(8, 4, 40, 0.96) !important; }
+  #popup-content { background: rgba(8, 4, 40, 0.98) !important; }
+}

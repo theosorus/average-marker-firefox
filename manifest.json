@@ -1,0 +1,30 @@
+{
+   "manifest_version": 3,
+   "name": "IUT Average Mark Calculator",
+   "version": "4.2.1",
+   "description": "Calcule vos moyennes de ressources ainsi que les UEs en proposant une interface moderne et personnalisable.",
+   "browser_specific_settings": {
+      "gecko": {
+         "id": "average-marker@firefox",
+         "data_collection_permissions": {
+            "required": ["none"]
+         }
+      }
+   },
+   "action": {
+      "default_icon": "icon.png",
+      "default_title": "Cliquez pour ouvrir les paramètres"
+   },
+   "background": {
+      "scripts": ["background.js"]
+   },
+   "content_scripts": [ {
+      "js": [ "main/ressources.js", "main/ues.js", "main/utils.js", "main/semesters.js", "settings/init-local-storage.js", "settings/update-ues.js", "content.js" ],
+      "matches": [ "https://*/*" ]
+   } ],
+   "permissions": [ "tabs", "storage" ],
+   "web_accessible_resources": [ {
+      "matches": [ "https://*/*" ],
+      "resources": [ "bootstrap/*", "settings.html", "main/*", "themes/*" ]
+   } ]
+}

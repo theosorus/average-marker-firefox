@@ -1,0 +1,1099 @@
+/* ======================================
+   RETROWAVE / SYNTHWAVE THEME
+   80s VHS Sunset - Chrome Dreams - Neon Grid
+   ====================================== */
+
+/* --- 1. CSS Custom Properties --- */
+:root {
+  --retro-hot-pink: #ff2d95;
+  --retro-neon-pink: #ff71ce;
+  --retro-orange: #ff9f43;
+  --retro-yellow: #ffd32a;
+  --retro-cyan: #01cdfe;
+  --retro-mint: #05ffa1;
+  --retro-chrome: #f0e0ff;
+  --bg-night: #0b0015;
+  --bg-horizon: #120024;
+  --bg-space: #1a0033;
+  --bg-card: rgba(18, 0, 36, 0.7);
+  --text-primary: #f0e0ff;
+  --text-secondary: #b899dd;
+  --border-retro: rgba(255, 45, 149, 0.25);
+  --glow-pink: 0 0 15px rgba(255, 45, 149, 0.6), 0 0 40px rgba(255, 45, 149, 0.2);
+  --glow-cyan: 0 0 15px rgba(1, 205, 254, 0.6), 0 0 40px rgba(1, 205, 254, 0.2);
+  --glow-orange: 0 0 15px rgba(255, 159, 67, 0.6), 0 0 35px rgba(255, 159, 67, 0.2);
+  --sunset-gradient: linear-gradient(180deg, #ff2d95, #ff9f43, #ffd32a);
+}
+
+/* --- 2. Body & Page Foundation --- */
+body {
+  background:
+    linear-gradient(180deg,
+      var(--bg-night) 0%,
+      var(--bg-horizon) 30%,
+      #1f0040 60%,
+      #2d0060 78%,
+      #4a0066 88%,
+      #ff2d95 96%,
+      #ff9f43 100%
+    ) !important;
+  background-attachment: fixed !important;
+  color: var(--text-primary) !important;
+  min-height: 100vh;
+  position: relative;
+  overflow-x: hidden;
+  font-family: 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif !important;
+}
+
+/* Perspective grid floor */
+body::before {
+  content: '';
+  position: fixed;
+  bottom: 0;
+  left: -50%;
+  width: 200%;
+  height: 45%;
+  background:
+    repeating-linear-gradient(
+      90deg,
+      transparent,
+      transparent 58px,
+      rgba(255, 45, 149, 0.15) 58px,
+      rgba(255, 45, 149, 0.15) 60px
+    ),
+    repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 38px,
+      rgba(1, 205, 254, 0.1) 38px,
+      rgba(1, 205, 254, 0.1) 40px
+    );
+  transform: perspective(500px) rotateX(60deg);
+  transform-origin: center top;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.7;
+  mask-image: linear-gradient(to top, rgba(0,0,0,1) 0%, rgba(0,0,0,0) 100%);
+  -webkit-mask-image: linear-gradient(to top, rgba(0,0,0,1) 0%, rgba(0,0,0,0) 100%);
+  animation: grid-scroll 4s linear infinite;
+}
+
+/* VHS static noise overlay */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background:
+    repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 1px,
+      rgba(255, 113, 206, 0.015) 1px,
+      rgba(255, 113, 206, 0.015) 2px
+    );
+  pointer-events: none;
+  z-index: 9999;
+  animation: vhs-tracking 0.1s steps(3) infinite;
+}
+
+/* --- 3. Typography --- */
+h1, h2, h3, h4, h5, h6,
+.card-title {
+  color: var(--retro-chrome) !important;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  text-shadow:
+    0 0 10px rgba(255, 45, 149, 0.8),
+    0 0 30px rgba(255, 113, 206, 0.4),
+    0 0 60px rgba(255, 45, 149, 0.2);
+  position: relative;
+}
+
+/* Chrome text effect on main title */
+#semester_title {
+  font-size: 1.6rem;
+  background: linear-gradient(180deg, #fff 0%, #ffd32a 30%, #ff9f43 60%, #ff2d95 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  filter: drop-shadow(0 0 15px rgba(255, 45, 149, 0.7)) drop-shadow(0 0 35px rgba(255, 159, 67, 0.3));
+  animation: chrome-shimmer 3s ease-in-out infinite alternate;
+}
+
+.text-secondary {
+  color: var(--text-secondary) !important;
+}
+
+.text-light, .text-white {
+  color: var(--text-primary) !important;
+}
+
+a:not(.btn) {
+  color: var(--retro-cyan) !important;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+a:not(.btn):hover {
+  color: var(--retro-mint) !important;
+  text-shadow: 0 0 15px rgba(1, 205, 254, 0.8), 0 0 35px rgba(5, 255, 161, 0.4);
+}
+
+/* --- 4. Navbar --- */
+.navbar {
+  background: linear-gradient(180deg, rgba(11, 0, 21, 0.97), rgba(18, 0, 36, 0.92)) !important;
+  border-bottom: 3px solid transparent !important;
+  border-image: linear-gradient(90deg, var(--retro-hot-pink), var(--retro-orange), var(--retro-yellow), var(--retro-cyan)) 1 !important;
+  box-shadow:
+    0 4px 30px rgba(255, 45, 149, 0.15),
+    0 2px 0 rgba(255, 159, 67, 0.1) !important;
+  backdrop-filter: blur(20px) saturate(150%);
+  position: relative;
+  z-index: 100;
+}
+
+/* Animated neon underline */
+.navbar::after {
+  content: '';
+  position: absolute;
+  bottom: -3px;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: linear-gradient(90deg, var(--retro-hot-pink), var(--retro-cyan), var(--retro-hot-pink));
+  background-size: 200% 100%;
+  animation: neon-slide 3s linear infinite;
+  opacity: 0.8;
+}
+
+.navbar-brand,
+.navbar .navbar-brand {
+  color: var(--retro-chrome) !important;
+  text-transform: uppercase;
+  letter-spacing: 0.25em;
+  font-weight: 700;
+  text-shadow:
+    0 0 10px rgba(255, 45, 149, 0.9),
+    0 0 30px rgba(255, 113, 206, 0.5),
+    0 0 60px rgba(255, 45, 149, 0.3);
+  font-size: 1.1rem;
+  position: relative;
+}
+
+/* Chrome shine sweep on brand */
+.navbar-brand::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+  animation: sweep-shine 4s ease-in-out infinite;
+}
+
+.bg-body-tertiary {
+  background: transparent !important;
+}
+
+/* --- 5. Cards --- */
+.card {
+  background: var(--bg-card) !important;
+  backdrop-filter: blur(16px) saturate(130%);
+  -webkit-backdrop-filter: blur(16px) saturate(130%);
+  border: 1px solid var(--border-retro) !important;
+  border-radius: 12px !important;
+  box-shadow:
+    0 8px 32px rgba(0, 0, 0, 0.6),
+    0 0 1px rgba(255, 45, 149, 0.3),
+    inset 0 1px 0 rgba(255, 113, 206, 0.08) !important;
+  transition: all 0.4s ease;
+  color: var(--text-primary);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Sunset horizon line accent */
+.card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--retro-hot-pink), var(--retro-orange), var(--retro-yellow), var(--retro-cyan));
+  opacity: 0.7;
+  pointer-events: none;
+}
+
+.card:hover {
+  box-shadow:
+    0 12px 40px rgba(0, 0, 0, 0.5),
+    0 0 35px rgba(255, 45, 149, 0.12),
+    inset 0 1px 0 rgba(255, 113, 206, 0.12) !important;
+  border-color: rgba(255, 45, 149, 0.4) !important;
+  transform: translateY(-2px);
+}
+
+/* --- 6. Semester Buttons --- */
+.semestres .btn {
+  background: transparent !important;
+  border: 2px solid var(--retro-hot-pink) !important;
+  color: var(--retro-neon-pink) !important;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-weight: 600;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.35s ease;
+  border-radius: 8px !important;
+}
+
+/* Animated border glow on semester btns */
+.semestres .btn::before {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  background: linear-gradient(45deg, var(--retro-hot-pink), var(--retro-orange), var(--retro-cyan), var(--retro-hot-pink));
+  background-size: 300% 300%;
+  z-index: -1;
+  border-radius: 10px;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  animation: gradient-rotate 3s linear infinite;
+}
+
+.semestres .btn::after {
+  content: '';
+  position: absolute;
+  inset: 2px;
+  background: var(--bg-horizon);
+  border-radius: 6px;
+  z-index: -1;
+  transition: background 0.35s ease;
+}
+
+.semestres .btn:hover::before {
+  opacity: 1;
+}
+
+.semestres .btn:hover {
+  color: #fff !important;
+  text-shadow: 0 0 15px rgba(255, 45, 149, 0.8);
+  transform: translateY(-3px) scale(1.03);
+}
+
+.semestres .btn-primary {
+  background: linear-gradient(135deg, rgba(255, 45, 149, 0.2), rgba(255, 159, 67, 0.15)) !important;
+  box-shadow: var(--glow-pink), inset 0 0 30px rgba(255, 45, 149, 0.05) !important;
+  border-color: var(--retro-hot-pink) !important;
+}
+
+.semestres .btn-secondary {
+  border-color: rgba(255, 45, 149, 0.3) !important;
+  color: var(--text-secondary) !important;
+}
+
+.semestres .btn .fs-4 {
+  color: inherit !important;
+}
+
+/* --- 7. Resource Items (list-group) --- */
+.list-group-item {
+  background: rgba(18, 0, 36, 0.55) !important;
+  border-color: rgba(255, 45, 149, 0.08) !important;
+  color: var(--text-primary) !important;
+  transition: all 0.3s ease;
+  border-radius: 0 !important;
+  border-left: none !important;
+  border-right: none !important;
+}
+
+.list-group-item:hover {
+  background: rgba(18, 0, 36, 0.8) !important;
+  box-shadow: inset 4px 0 0 var(--retro-hot-pink);
+}
+
+/* Resource headers - success -> sunset gradient */
+.list-group-item.bg-success,
+button.list-group-item.bg-success {
+  background: linear-gradient(135deg, rgba(255, 45, 149, 0.75), rgba(255, 159, 67, 0.7)) !important;
+  border-color: rgba(255, 45, 149, 0.4) !important;
+  box-shadow:
+    0 0 25px rgba(255, 45, 149, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.15) !important;
+  color: #fff !important;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Shine sweep on resource headers */
+.list-group-item.bg-success::after,
+button.list-group-item.bg-success::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.12), transparent);
+  animation: sweep-shine 5s ease-in-out infinite;
+}
+
+/* Grade < 8 : magenta/red neon */
+button[style*="background-color: rgb(180, 0, 0)"],
+button[style*="background-color: #b40000"] {
+  background: linear-gradient(135deg, rgba(180, 0, 60, 0.85), rgba(140, 0, 80, 0.85)) !important;
+  border-color: rgba(255, 45, 149, 0.5) !important;
+  box-shadow: var(--glow-pink), inset 0 1px 0 rgba(255, 255, 255, 0.1) !important;
+}
+
+/* Grade 8-10 : warm orange neon */
+button[style*="background-color: rgb(182, 117, 0)"],
+button[style*="background-color: #b67500"] {
+  background: linear-gradient(135deg, rgba(255, 159, 67, 0.85), rgba(220, 120, 30, 0.85)) !important;
+  border-color: rgba(255, 159, 67, 0.5) !important;
+  box-shadow: var(--glow-orange), inset 0 1px 0 rgba(255, 255, 255, 0.1) !important;
+}
+
+/* --- 8. Badges --- */
+.badge.bg-success {
+  background: linear-gradient(135deg, var(--retro-cyan), #0099bb) !important;
+  box-shadow: var(--glow-cyan) !important;
+  color: #000 !important;
+  font-weight: 700;
+  text-shadow: none;
+  border: 1px solid rgba(1, 205, 254, 0.4);
+}
+
+.badge.bg-danger {
+  background: linear-gradient(135deg, var(--retro-hot-pink), #cc0055) !important;
+  box-shadow: var(--glow-pink) !important;
+  color: #fff !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+  border: 1px solid rgba(255, 45, 149, 0.4);
+}
+
+.badge.bg-secondary {
+  background: linear-gradient(135deg, var(--retro-orange), #cc7722) !important;
+  box-shadow: var(--glow-orange) !important;
+  color: #000 !important;
+  font-weight: 700;
+  text-shadow: none;
+  border: 1px solid rgba(255, 159, 67, 0.4);
+}
+
+.badge.bg-primary {
+  background: linear-gradient(135deg, #aa22aa, #882288) !important;
+  box-shadow: 0 0 10px rgba(170, 34, 170, 0.5) !important;
+  border: 1px solid rgba(170, 34, 170, 0.3);
+}
+
+/* --- 9. Buttons --- */
+.btn-primary {
+  background: linear-gradient(135deg, rgba(255, 45, 149, 0.15), rgba(170, 34, 170, 0.15)) !important;
+  border: 2px solid var(--retro-hot-pink) !important;
+  color: var(--retro-neon-pink) !important;
+  box-shadow: 0 0 12px rgba(255, 45, 149, 0.2) !important;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Button hover sweep */
+.btn-primary::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 45, 149, 0.15), transparent);
+  transition: left 0.5s ease;
+}
+
+.btn-primary:hover::before,
+.btn-primary:focus::before {
+  left: 100%;
+}
+
+.btn-primary:hover,
+.btn-primary:focus {
+  background: rgba(255, 45, 149, 0.2) !important;
+  box-shadow: var(--glow-pink) !important;
+  transform: translateY(-1px);
+  color: #fff !important;
+}
+
+.btn-danger {
+  background: linear-gradient(135deg, rgba(200, 0, 60, 0.15), rgba(140, 0, 80, 0.15)) !important;
+  border: 2px solid #ee2266 !important;
+  color: #ff5599 !important;
+  box-shadow: 0 0 12px rgba(255, 45, 149, 0.15) !important;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.btn-danger:hover,
+.btn-danger:focus {
+  background: rgba(200, 0, 60, 0.25) !important;
+  box-shadow: 0 0 20px rgba(255, 45, 149, 0.4) !important;
+  transform: translateY(-1px);
+  color: #fff !important;
+}
+
+.btn-secondary {
+  background: rgba(170, 34, 170, 0.08) !important;
+  border: 2px solid rgba(170, 34, 170, 0.4) !important;
+  color: var(--retro-neon-pink) !important;
+  transition: all 0.3s ease;
+}
+
+.btn-secondary:hover,
+.btn-secondary:focus {
+  background: rgba(170, 34, 170, 0.2) !important;
+  box-shadow: 0 0 15px rgba(170, 34, 170, 0.4) !important;
+  color: #fff !important;
+}
+
+.btn-success {
+  background: linear-gradient(135deg, rgba(1, 205, 254, 0.15), rgba(5, 255, 161, 0.1)) !important;
+  border: 2px solid var(--retro-cyan) !important;
+  color: var(--retro-cyan) !important;
+}
+
+.btn-outline-primary {
+  border-color: var(--retro-hot-pink) !important;
+  color: var(--retro-neon-pink) !important;
+}
+
+.btn-outline-primary:hover,
+.btn-outline-primary.active,
+.btn-check:checked + .btn-outline-primary {
+  background: rgba(255, 45, 149, 0.2) !important;
+  color: #fff !important;
+  box-shadow: var(--glow-pink) !important;
+}
+
+/* --- 10. Loading Spinner --- */
+.spinner-grow,
+#loading.spinner-grow {
+  width: 3rem !important;
+  height: 3rem !important;
+  background: none !important;
+  border: 3px solid transparent !important;
+  border-top-color: var(--retro-hot-pink) !important;
+  border-right-color: var(--retro-orange) !important;
+  border-bottom-color: var(--retro-cyan) !important;
+  border-left-color: var(--retro-yellow) !important;
+  border-radius: 50% !important;
+  animation: neon-spin 0.6s linear infinite !important;
+  box-shadow:
+    0 0 25px rgba(255, 45, 149, 0.5),
+    0 0 60px rgba(1, 205, 254, 0.2),
+    inset 0 0 20px rgba(255, 159, 67, 0.15) !important;
+}
+
+/* --- 11. Popup Modal --- */
+#popup-bg {
+  background: rgba(11, 0, 21, 0.9) !important;
+  backdrop-filter: blur(8px) !important;
+  -webkit-backdrop-filter: blur(8px) !important;
+}
+
+#popup-content {
+  background: linear-gradient(180deg, rgba(18, 0, 36, 0.97), rgba(26, 0, 51, 0.97)) !important;
+  border: 2px solid rgba(255, 45, 149, 0.5) !important;
+  border-radius: 12px !important;
+  box-shadow:
+    0 0 60px rgba(255, 45, 149, 0.15),
+    0 0 120px rgba(1, 205, 254, 0.08),
+    0 20px 60px rgba(0, 0, 0, 0.7) !important;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Sunset bar on top of popup */
+#popup-content::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--retro-hot-pink), var(--retro-orange), var(--retro-yellow), var(--retro-cyan));
+  pointer-events: none;
+}
+
+#popup-content h4 {
+  color: var(--retro-chrome) !important;
+  text-shadow:
+    0 0 10px rgba(255, 45, 149, 0.7),
+    0 0 25px rgba(255, 113, 206, 0.3);
+}
+
+/* Chart bars - neon color override */
+#notesrepar-data > div[style*="background-color: rgb(25, 135, 84)"] {
+  background: linear-gradient(180deg, var(--retro-hot-pink), #aa1166) !important;
+  box-shadow: 0 0 12px rgba(255, 45, 149, 0.5) !important;
+  border-radius: 4px 4px 0 0;
+}
+
+#notesrepar-data > div[style*="background-color: rgb(182, 117, 0)"] {
+  background: linear-gradient(180deg, var(--retro-orange), #cc6600) !important;
+  box-shadow: 0 0 10px rgba(255, 159, 67, 0.5) !important;
+  border-radius: 4px 4px 0 0;
+}
+
+#notesrepar-data > div[style*="background-color: rgb(180, 0, 0)"] {
+  background: linear-gradient(180deg, #ff0066, #990044) !important;
+  box-shadow: 0 0 10px rgba(255, 0, 102, 0.5) !important;
+  border-radius: 4px 4px 0 0;
+}
+
+/* Chart bars - default color (blue ones) */
+#notesrepar-data > div[style*="background-color: #7171f4"],
+#notesrepar-data > div[style*="background-color: rgb(113, 113, 244)"] {
+  background: linear-gradient(180deg, var(--retro-cyan), #0088aa) !important;
+  box-shadow: 0 0 8px rgba(1, 205, 254, 0.4) !important;
+  border-radius: 4px 4px 0 0;
+}
+
+/* Position range bars */
+#notesrepar-range-superior {
+  background: linear-gradient(90deg, rgba(1, 205, 254, 0.5), rgba(5, 255, 161, 0.3)) !important;
+  border-radius: 6px 0 0 6px;
+}
+
+#notesrepar-range-current {
+  background: linear-gradient(90deg, var(--retro-hot-pink), var(--retro-orange)) !important;
+  box-shadow: 0 0 15px rgba(255, 45, 149, 0.6) !important;
+}
+
+#notesrepar-range-inferior {
+  background: linear-gradient(90deg, rgba(5, 255, 161, 0.3), rgba(1, 205, 254, 0.5)) !important;
+  border-radius: 0 6px 6px 0;
+}
+
+/* --- 12. Accordion (UEs) --- */
+.accordion-item {
+  background: var(--bg-card) !important;
+  border: 1px solid var(--border-retro) !important;
+  margin-bottom: 0.5rem;
+  border-radius: 8px !important;
+  overflow: hidden;
+}
+
+.accordion-button {
+  background: rgba(18, 0, 36, 0.85) !important;
+  color: var(--text-primary) !important;
+  letter-spacing: 0.06em;
+  border: none !important;
+  box-shadow: none !important;
+  transition: all 0.3s ease;
+}
+
+.accordion-button:not(.collapsed) {
+  background: linear-gradient(135deg, rgba(255, 45, 149, 0.08), rgba(170, 34, 170, 0.08)) !important;
+  color: var(--retro-neon-pink) !important;
+  box-shadow: inset 0 -2px 0 rgba(255, 45, 149, 0.3) !important;
+}
+
+.accordion-button::after {
+  filter: invert(1) hue-rotate(300deg) brightness(1.5) saturate(2);
+}
+
+.accordion-body {
+  background: rgba(11, 0, 21, 0.5) !important;
+  color: var(--text-primary);
+}
+
+.accordion-collapse {
+  border-top: 1px solid var(--border-retro) !important;
+}
+
+/* --- 13. Form Controls --- */
+.form-control,
+.form-select {
+  background: rgba(18, 0, 36, 0.7) !important;
+  border: 1px solid rgba(255, 45, 149, 0.15) !important;
+  color: var(--text-primary) !important;
+  transition: all 0.3s ease;
+  border-radius: 8px !important;
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--retro-hot-pink) !important;
+  box-shadow: 0 0 15px rgba(255, 45, 149, 0.35), 0 0 30px rgba(255, 45, 149, 0.1) !important;
+  outline: none !important;
+  background: rgba(18, 0, 36, 0.9) !important;
+}
+
+.form-control::placeholder {
+  color: var(--text-secondary) !important;
+  opacity: 0.5;
+}
+
+.form-label,
+.form-text {
+  color: var(--text-secondary) !important;
+}
+
+.form-check-label {
+  color: var(--text-primary) !important;
+}
+
+/* Switches */
+.form-check-input {
+  background-color: rgba(18, 0, 36, 0.8) !important;
+  border-color: rgba(255, 45, 149, 0.25) !important;
+  transition: all 0.3s ease;
+}
+
+.form-check-input:checked {
+  background-color: var(--retro-hot-pink) !important;
+  border-color: var(--retro-hot-pink) !important;
+  box-shadow: 0 0 12px rgba(255, 45, 149, 0.6), 0 0 25px rgba(255, 45, 149, 0.2) !important;
+}
+
+.form-check-input:focus {
+  box-shadow: 0 0 10px rgba(255, 45, 149, 0.3) !important;
+  border-color: var(--retro-neon-pink) !important;
+}
+
+/* Range sliders */
+.form-range::-webkit-slider-thumb {
+  background: linear-gradient(180deg, var(--retro-hot-pink), var(--retro-orange)) !important;
+  box-shadow: 0 0 12px rgba(255, 45, 149, 0.7), 0 0 25px rgba(255, 159, 67, 0.3) !important;
+  border: 2px solid rgba(255, 255, 255, 0.2) !important;
+  border-radius: 50%;
+}
+
+.form-range::-moz-range-thumb {
+  background: linear-gradient(180deg, var(--retro-hot-pink), var(--retro-orange)) !important;
+  box-shadow: 0 0 12px rgba(255, 45, 149, 0.7), 0 0 25px rgba(255, 159, 67, 0.3) !important;
+  border: 2px solid rgba(255, 255, 255, 0.2) !important;
+  border-radius: 50%;
+}
+
+.form-range::-webkit-slider-runnable-track {
+  background: linear-gradient(90deg, rgba(255, 45, 149, 0.2), rgba(1, 205, 254, 0.2)) !important;
+  border: 1px solid rgba(255, 45, 149, 0.15);
+  border-radius: 6px;
+  height: 6px;
+}
+
+.form-range::-moz-range-track {
+  background: linear-gradient(90deg, rgba(255, 45, 149, 0.2), rgba(1, 205, 254, 0.2)) !important;
+  border: 1px solid rgba(255, 45, 149, 0.15);
+  border-radius: 6px;
+  height: 6px;
+}
+
+/* Input group */
+.input-group-text {
+  background: rgba(255, 45, 149, 0.08) !important;
+  border-color: rgba(255, 45, 149, 0.15) !important;
+  color: var(--retro-neon-pink) !important;
+  border-radius: 8px 0 0 8px !important;
+}
+
+/* --- 14. Dropdowns --- */
+.dropdown-menu {
+  background: rgba(18, 0, 36, 0.97) !important;
+  border: 1px solid var(--border-retro) !important;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.7), 0 0 30px rgba(255, 45, 149, 0.08) !important;
+  border-radius: 8px !important;
+  overflow: hidden;
+}
+
+.dropdown-item {
+  color: var(--text-primary) !important;
+  transition: all 0.2s ease;
+}
+
+.dropdown-item:hover,
+.dropdown-item:focus {
+  background: linear-gradient(90deg, rgba(255, 45, 149, 0.12), transparent) !important;
+  color: var(--retro-neon-pink) !important;
+  padding-left: 1.5rem;
+}
+
+.dropdown-toggle {
+  border-color: rgba(255, 45, 149, 0.3) !important;
+}
+
+/* --- 15. Alerts --- */
+.alert-warning {
+  background: rgba(255, 159, 67, 0.08) !important;
+  border: 1px solid rgba(255, 159, 67, 0.3) !important;
+  color: var(--retro-orange) !important;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 0 15px rgba(255, 159, 67, 0.08) !important;
+  border-radius: 8px !important;
+}
+
+/* --- 16. Footer --- */
+footer {
+  color: var(--text-secondary) !important;
+  position: relative;
+  z-index: 1;
+}
+
+footer p,
+footer i {
+  color: var(--text-secondary) !important;
+}
+
+footer a {
+  color: var(--retro-cyan) !important;
+  text-shadow: 0 0 10px rgba(1, 205, 254, 0.4);
+}
+
+footer a:hover {
+  text-shadow: 0 0 15px rgba(1, 205, 254, 0.7), 0 0 30px rgba(5, 255, 161, 0.3);
+}
+
+/* --- 17. Scrollbar --- */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--retro-hot-pink) rgba(11, 0, 21, 0.3);
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(11, 0, 21, 0.3);
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, var(--retro-hot-pink), var(--retro-orange), var(--retro-cyan));
+  border-radius: 6px;
+  box-shadow: 0 0 8px rgba(255, 45, 149, 0.5);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #ff4daa, #ffb366, #33ddff);
+  box-shadow: 0 0 15px rgba(255, 45, 149, 0.7);
+}
+
+/* --- 18. Animations --- */
+
+/* Spinner rotation */
+@keyframes neon-spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Chrome text shimmer */
+@keyframes chrome-shimmer {
+  0% {
+    filter: drop-shadow(0 0 15px rgba(255, 45, 149, 0.7)) drop-shadow(0 0 35px rgba(255, 159, 67, 0.3)) brightness(1);
+  }
+  50% {
+    filter: drop-shadow(0 0 25px rgba(255, 45, 149, 0.9)) drop-shadow(0 0 50px rgba(255, 159, 67, 0.5)) brightness(1.15);
+  }
+  100% {
+    filter: drop-shadow(0 0 15px rgba(255, 45, 149, 0.7)) drop-shadow(0 0 35px rgba(255, 159, 67, 0.3)) brightness(1);
+  }
+}
+
+/* Navbar rainbow slide */
+@keyframes neon-slide {
+  0% { background-position: 0% 0%; }
+  100% { background-position: 200% 0%; }
+}
+
+/* Grid floor scroll */
+@keyframes grid-scroll {
+  0% { transform: perspective(500px) rotateX(60deg) translateY(0); }
+  100% { transform: perspective(500px) rotateX(60deg) translateY(40px); }
+}
+
+/* VHS tracking distortion */
+@keyframes vhs-tracking {
+  0% { transform: translateX(0); }
+  33% { transform: translateX(0.5px); }
+  66% { transform: translateX(-0.3px); }
+  100% { transform: translateX(0); }
+}
+
+/* Chrome sweep shine */
+@keyframes sweep-shine {
+  0%, 60% { left: -100%; }
+  80% { left: 200%; }
+  100% { left: 200%; }
+}
+
+/* Gradient rotation for button borders */
+@keyframes gradient-rotate {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Card subtle float */
+@keyframes card-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-3px); }
+}
+
+/* Sunset glow pulse on cards */
+@keyframes sunset-pulse {
+  0%, 100% {
+    border-color: rgba(255, 45, 149, 0.2);
+    box-shadow:
+      0 8px 32px rgba(0, 0, 0, 0.6),
+      0 0 1px rgba(255, 45, 149, 0.3),
+      inset 0 1px 0 rgba(255, 113, 206, 0.08);
+  }
+  50% {
+    border-color: rgba(255, 45, 149, 0.35);
+    box-shadow:
+      0 8px 32px rgba(0, 0, 0, 0.6),
+      0 0 20px rgba(255, 45, 149, 0.12),
+      inset 0 1px 0 rgba(255, 113, 206, 0.12);
+  }
+}
+
+.card {
+  animation: sunset-pulse 6s ease-in-out infinite;
+}
+
+/* Hover glow on clickable eval items */
+.list-group-item[style*="cursor: pointer"]:hover {
+  box-shadow: inset 4px 0 0 var(--retro-hot-pink), 0 0 15px rgba(255, 45, 149, 0.1) !important;
+}
+
+/* Hover lift on resource headers */
+button.list-group-item.bg-success:hover,
+.list-group-item.bg-success:hover {
+  transform: translateX(4px);
+  box-shadow:
+    0 0 30px rgba(255, 45, 149, 0.25),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2) !important;
+}
+
+/* --- 19. Theme Selector (navbar) --- */
+#theme-selector {
+  display: flex;
+  gap: 0.25rem;
+  align-items: center;
+}
+
+#theme-selector .btn {
+  padding: 0.25rem 0.6rem;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  border-radius: 6px;
+}
+
+#theme-selector .btn-check:checked + .btn-outline-primary {
+  background: linear-gradient(135deg, rgba(255, 45, 149, 0.3), rgba(255, 159, 67, 0.15)) !important;
+  color: #fff !important;
+  box-shadow: 0 0 15px rgba(255, 45, 149, 0.5) !important;
+  border-color: var(--retro-hot-pink) !important;
+}
+
+/* --- 20. Misc / Utility Overrides --- */
+.fs-5 {
+  color: var(--text-primary) !important;
+}
+
+.gap-5 > div {
+  color: var(--text-primary);
+}
+
+/* Average number - chrome sunset text */
+#average {
+  background: linear-gradient(180deg, #fff, #ffd32a, #ff9f43, #ff2d95);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  font-weight: 700;
+  filter: drop-shadow(0 0 10px rgba(255, 45, 149, 0.6));
+  animation: chrome-shimmer 4s ease-in-out infinite alternate;
+}
+
+/* Rank & ECTS */
+#rank, #ects {
+  color: var(--retro-cyan) !important;
+  font-weight: 600;
+  text-shadow: 0 0 10px rgba(1, 205, 254, 0.5);
+}
+
+/* Notes repartition popup text */
+#notesrepar-note {
+  color: var(--retro-neon-pink) !important;
+  font-weight: 700;
+  text-shadow: 0 0 8px rgba(255, 45, 149, 0.5);
+}
+
+#notesrepar-position {
+  color: var(--retro-cyan) !important;
+  font-weight: 600;
+  text-shadow: 0 0 8px rgba(1, 205, 254, 0.4);
+}
+
+#notesrepar-coef {
+  color: var(--text-secondary) !important;
+}
+
+/* --- 21. Star field (decorative) --- */
+.card::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image:
+    radial-gradient(1px 1px at 20% 30%, rgba(255, 255, 255, 0.15), transparent),
+    radial-gradient(1px 1px at 80% 10%, rgba(255, 255, 255, 0.1), transparent),
+    radial-gradient(1px 1px at 50% 70%, rgba(255, 255, 255, 0.08), transparent),
+    radial-gradient(1px 1px at 10% 80%, rgba(255, 255, 255, 0.12), transparent),
+    radial-gradient(1px 1px at 70% 50%, rgba(255, 255, 255, 0.06), transparent),
+    radial-gradient(1px 1px at 40% 15%, rgba(255, 255, 255, 0.1), transparent);
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.5;
+}
+
+/* Ensure card content is above starfield */
+.card > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* --- 22. Responsive --- */
+@media (max-width: 768px) {
+  .card {
+    border-radius: 8px !important;
+    backdrop-filter: blur(10px);
+  }
+
+  .card::before {
+    height: 2px;
+  }
+
+  .card::after {
+    display: none;
+  }
+
+  body::before {
+    display: none;
+  }
+
+  body::after {
+    animation: none;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    letter-spacing: 0.04em;
+  }
+
+  #semester_title {
+    font-size: 1.3rem;
+    animation: none;
+    filter: none;
+    -webkit-text-fill-color: var(--retro-neon-pink);
+    background: none;
+  }
+
+  .semestres .btn::before,
+  .semestres .btn::after {
+    display: none;
+  }
+
+  .navbar::after {
+    animation: none;
+  }
+}
+
+/* --- 23. Performance Fallback --- */
+@supports not (backdrop-filter: blur(10px)) {
+  .card {
+    background: rgba(18, 0, 36, 0.96) !important;
+  }
+  #popup-content {
+    background: rgba(18, 0, 36, 0.98) !important;
+  }
+}
+
+/* --- 24. Sun disk (decorative — visible between cards) --- */
+#semester_title::before {
+  content: '';
+  display: block;
+  width: 120px;
+  height: 120px;
+  margin: -20px auto 10px;
+  background:
+    radial-gradient(circle, var(--retro-yellow) 0%, var(--retro-orange) 40%, var(--retro-hot-pink) 70%, transparent 100%);
+  border-radius: 50%;
+  filter: blur(1px);
+  box-shadow:
+    0 0 40px rgba(255, 211, 42, 0.4),
+    0 0 80px rgba(255, 159, 67, 0.3),
+    0 0 120px rgba(255, 45, 149, 0.2);
+  opacity: 0.85;
+  animation: sun-pulse 4s ease-in-out infinite alternate;
+  /* Horizontal scan lines through the sun */
+  mask-image:
+    repeating-linear-gradient(
+      0deg,
+      rgba(0,0,0,1) 0px,
+      rgba(0,0,0,1) 5px,
+      transparent 5px,
+      transparent 7px
+    );
+  -webkit-mask-image:
+    repeating-linear-gradient(
+      0deg,
+      rgba(0,0,0,1) 0px,
+      rgba(0,0,0,1) 5px,
+      transparent 5px,
+      transparent 7px
+    );
+}
+
+@keyframes sun-pulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.85;
+    box-shadow:
+      0 0 40px rgba(255, 211, 42, 0.4),
+      0 0 80px rgba(255, 159, 67, 0.3),
+      0 0 120px rgba(255, 45, 149, 0.2);
+  }
+  100% {
+    transform: scale(1.08);
+    opacity: 0.95;
+    box-shadow:
+      0 0 50px rgba(255, 211, 42, 0.5),
+      0 0 100px rgba(255, 159, 67, 0.4),
+      0 0 150px rgba(255, 45, 149, 0.3);
+  }
+}
+
+/* --- 25. Selection Highlight --- */
+::selection {
+  background: rgba(255, 45, 149, 0.4);
+  color: #fff;
+}
+
+::-moz-selection {
+  background: rgba(255, 45, 149, 0.4);
+  color: #fff;
+}
