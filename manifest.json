@@ -1,7 +1,7 @@
 {
    "manifest_version": 3,
    "name": "IUT Average Mark Calculator",
-   "version": "4.2.1",
+   "version": "5.0.0",
    "description": "Calcule vos moyennes de ressources ainsi que les UEs en proposant une interface moderne et personnalisable.",
    "browser_specific_settings": {
       "gecko": {
